@@ -1,0 +1,73 @@
+# softclip — contexte du site
+
+Ce document garde le contexte du projet pour continuer à l'adapter. À lire avant de modifier.
+
+## Le brief (source : `assets/Moodboard softclip.pdf`)
+
+- **Marque** : softclip® / softclip(T) — *Softclip Management*, management d'artistes. Le « T » veut dire *talent*.
+- **Concept** : le *soft clipping* en mixage, une saturation progressive. On transforme le brut en quelque chose qui fonctionne : on garde l'énergie, le caractère et les imperfections, et on leur donne une forme.
+- **Public** : assez technique pour la scène new wave / électronique, assez sobre pour démarcher des partenaires en musique classique.
+- **Références visuelles** : texture tissu (adult crew), lettres très serrées mais lisibles, toggle switch, module clipper analogique, petit personnage (tête = fader vu de face, à faire), ligne rose pointillée de la courbe de clipping.
+- **Site** : une DA « à la Polyamor », avec les pages home, artists et contacts. Autre référence : hiddengemslibrary.com.
+- **Domaine** : softclip.net. **Emails** : antoine@softclip.net, management@softclip.net.
+
+## Le site de référence : polyamorberlin.com (analysé le 2026-11-06)
+
+C'est un label et collectif électronique berlinois, fait sous **Readymag**. Voici sa structure. Les textes n'ont pas été repris, seules les fonctionnalités l'ont été.
+
+| Page Polyamor | Ce qu'elle fait | Équivalent softclip |
+|---|---|---|
+| Home | Fond photo de foule, logo géant, objets détourés étiquetés et cliquables (Artists, Tickets, Merch, Music), nav en pilules en haut (Shop / Events / Records / Agency), mots éparpillés dans les coins, liens Imprint et Privacy en bas à droite, bandeau de texte défilant, animations Lottie et au survol | `index.html` → hero : logo, objets SVG (toggle, knob, cassette, module), mots des coins, bandeau |
+| Events | Tableau des dates : jour, mois, salle, ville, [pays], bouton TICKETS vers la billetterie | Section **Dates** de `index.html` (`#dates`), générée depuis `data.js` |
+| Records | Catalogue numéroté [218], [217]… avec les sorties, des liens SoundCloud, des liens plateformes (SoundCloud, YouTube, Bandcamp, Spotify) et un formulaire de démo (Google Form) | `artists.html` : roster numéroté [SC-001]… avec un accordéon par artiste (bio, liens, bouton *Booker*), un filtre électronique / classique et un CTA « envoyer une démo » |
+| Shop (sous-domaine) | Boutique merch | Non repris pour l'instant. Possible plus tard. |
+| Agency (domaine séparé) | Booking | Fusionné dans `contact.html` (type « Booking ») |
+| Imprint / Privacy | Pages légales | `legal.html` (modèle à compléter) |
+
+**Pourquoi Polyamor n'est pas fluide** : le viewer Readymag charge plus de 30 bundles JS, tout est rendu côté client et mis à l'échelle (scalewidth 3601 px), il y a 27 images et 4 Lottie sur la home, plus Google Tag Manager et Analytics.
+
+**Ce qu'on fait à la place** : HTML/CSS/JS pur sans dépendance (environ 25 Ko de code), aucun tracker, des animations uniquement sur `transform` et `opacity`, une animation de courbe en pause hors écran, `prefers-reduced-motion` respecté et le lazy-loading des images.
+
+## Fichiers
+
+```
+index.html      Accueil : hero interactif + intro + dates
+artists.html    Roster
+contact.html    Emails + formulaire (ouvre le client mail)
+legal.html      Mentions légales + confidentialité
+js/data.js      ← TOUT LE CONTENU (textes, artistes, dates, contacts)
+js/main.js      Comportements (nav/footer communs, courbe, roster, formulaire)
+css/style.css   Styles. Couleurs et polices dans :root
+img/            Logos (copies propres de assets/)
+assets/         Fichiers sources du client (ne pas lier directement : espaces dans les noms)
+rea/            Clone de l'outil REA (reverse engineering MCP), indépendant du site
+```
+
+Pour voir le site, ouvre `index.html` dans un navigateur. Il n'y a pas de serveur ni de build.
+
+## Interactions signature
+
+- **Toggle switch** (en haut à gauche du hero) : bascule entre le logo *soft* et le logo *rough*.
+- **Knob « drive »** (en haut à droite) : se règle en glissant verticalement, à la molette ou au clavier. Il pilote la courbe sous le logo, calculée par `tanh(drive·sin x)/tanh(drive)`, ce qui est un vrai soft clipper. Plus le drive monte, plus les crêtes s'aplatissent contre la ligne rose.
+- **Cassette** → page Artistes. **Module clipper** → Contact, pré-rempli en Booking.
+- Sur la page Artistes, le bouton *Booker* pré-remplit le formulaire de contact avec le nom de l'artiste.
+
+## À faire (contenu)
+
+- [ ] Remplacer les 6 artistes placeholder dans `data.js` (noms, rôles, bios, liens, photos dans `img/artists/`)
+- [ ] Mettre les vraies dates
+- [ ] Texte de présentation définitif (section intro de `index.html`)
+- [ ] Liens réseaux sociaux (`data.js` → `contact.socials`)
+- [ ] Mentions légales : forme juridique, SIRET, adresse, hébergeur
+- [ ] og:image 1200×630 et favicon PNG
+- [ ] Optionnel : photo ou vidéo de fond du hero (`img/hero.jpg`, ligne commentée dans `index.html`)
+
+## Pistes suivantes
+
+- Le **personnage** (tête = fader vu de face) comme objet ou mascotte du hero.
+- Objets du hero en **photos détourées** (vrai toggle, vrai knob), comme les objets photo de Polyamor.
+- **Formulaire avec backend** (Formspree, Netlify Forms…) au lieu du `mailto:`.
+- **Version anglaise** : dupliquer `data.js` en `data.en.js`.
+- **Shop / merch** si besoin.
+- **Hébergement** : Netlify, Vercel ou GitHub Pages fonctionnent tels quels (site statique), avec le domaine softclip.net.
+- **SEO** : le contenu est injecté en JS. Si le référencement devient important, générer le HTML statique.

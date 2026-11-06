@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — softclip</title>
+  <meta name="description" content="Booking, management, presse : contacter Softclip Management.">
+  <link rel="icon" href="img/logo-soft.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>.nav { background: rgba(14,14,14,.8); }</style>
+</head>
+<body data-page="contact">
+  <nav id="nav"></nav>
+
+  <main class="section page-top grain">
+    <div class="section__head">
+      <h1 class="h1">Contact</h1>
+      <p class="lead">Booking, management, presse ou démo — écrivez-nous.</p>
+    </div>
+
+    <div class="contact-grid">
+      <ul class="mail-list" id="mails"></ul>
+
+      <!-- Sans backend : ouvre le client mail pré-rempli (voir CONTEXT.md) -->
+      <form class="form" id="contactForm" novalidate>
+        <fieldset class="chips" id="types"><legend class="sr-only">Type de demande</legend></fieldset>
+        <label><span class="mono">Nom</span><input name="name" autocomplete="name" required></label>
+        <label><span class="mono">Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span class="mono">Message</span><textarea name="message" required></textarea></label>
+        <div><button class="btn btn--solid" type="submit">Envoyer →</button></div>
+        <p class="form-note">Le bouton ouvre votre application mail avec le message pré-rempli.</p>
+      </form>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

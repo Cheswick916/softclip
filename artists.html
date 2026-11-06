@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artistes — softclip</title>
+  <meta name="description" content="Le roster Softclip Management : électronique et classique.">
+  <link rel="icon" href="img/logo-soft.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>.nav { background: rgba(14,14,14,.8); }</style>
+</head>
+<body data-page="artists">
+  <nav id="nav"></nav>
+
+  <!-- Équivalent de la page "Records" Polyamor : liste numérotée [SC-xxx],
+       chaque ligne s'ouvre (bio + liens plateformes + bouton booking).
+       Contenu dans js/data.js → artists. -->
+  <main class="section page-top grain">
+    <div class="section__head">
+      <h1 class="h1">Artistes</h1>
+      <div class="filters" role="group" aria-label="Filtrer par scène">
+        <button class="btn" data-filter="all" aria-pressed="true">Tous</button>
+        <button class="btn" data-filter="electronic" aria-pressed="false">Électronique</button>
+        <button class="btn" data-filter="classical" aria-pressed="false">Classique</button>
+      </div>
+    </div>
+    <ul class="roster" id="roster"></ul>
+
+    <!-- Équivalent du formulaire "démo" Polyamor -->
+    <div class="section__head reveal" style="margin-top: 96px">
+      <p class="lead">Vous êtes artiste et notre approche vous parle ?</p>
+      <a class="btn btn--solid" href="contact.html?type=D%C3%A9mo%20%2F%20candidature">Envoyer une démo →</a>
+    </div>
+  </main>
+
+  <div class="cursor-preview" id="cursorPreview" aria-hidden="true"></div>
+  <footer id="footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Outil REA cloné à part, pas lié au site
+rea/
+.vercel
+.DS_Store
+Thumbs.db
