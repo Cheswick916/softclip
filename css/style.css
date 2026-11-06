@@ -17,6 +17,8 @@
   --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
+  --paper-hi: #fffdf8;     /* base sous le grain → rendu ≈ --paper */
+
   --gutter: clamp(16px, 3vw, 40px);
   --radius: 999px;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -38,7 +40,6 @@ html:has(body[data-page="home"]) { background: var(--ink); }
    sur l'accueil (hero noir + bandeau noir en bas) le body doit être noir.
    Les sections claires portent alors leur propre fond (.section--paper). */
 body[data-page="home"] { background: var(--ink); }
-.section--paper { background: var(--paper); color: var(--ink); }
 body {
   margin: 0;
   font-family: var(--font);
@@ -59,6 +60,10 @@ a { color: inherit; }
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image: var(--grain); opacity: .22; mix-blend-mode: multiply;
 }
+/* Sections claires : le grain (multiply) assombrit d'environ 6 %. On part donc
+   d'une base plus claire (--paper-hi) pour que la couleur AFFICHÉE soit --paper,
+   la même que le fond de page et que les barres Safari iOS (theme-color). */
+.section--paper { background: var(--paper-hi); color: var(--ink); }
 
 /* ---------- NAV (pilules en haut, comme Polyamor) ---------- */
 .nav {
