@@ -34,6 +34,11 @@ html {
   background: var(--paper);
 }
 html:has(body[data-page="home"]) { background: var(--ink); }
+/* Safari iOS teinte ses barres (haut / bas) avec le fond du body :
+   sur l'accueil (hero noir + bandeau noir en bas) le body doit être noir.
+   Les sections claires portent alors leur propre fond (.section--paper). */
+body[data-page="home"] { background: var(--ink); }
+.section--paper { background: var(--paper); color: var(--ink); }
 body {
   margin: 0;
   font-family: var(--font);
