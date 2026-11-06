@@ -54,8 +54,14 @@ Pour voir le site, ouvre `index.html` dans un navigateur. Il n'y a pas de serveu
 
 ## À faire (contenu)
 
-- [ ] Remplacer les 6 artistes placeholder dans `data.js` (noms, rôles, bios, liens, photos dans `img/artists/`)
-- [ ] Mettre les vraies dates
+- [x] Roster : **nappau**, **candyboy**, plus un 3e artiste (nom à venir)
+- [ ] Compléter les artistes dans `data.js` : nom du 3e, rôles, villes, scène (électronique ou classique), bios, liens, photos dans `img/artists/`
+- [ ] Remplacer les 3 dates d'exemple par les vraies
+
+## Comportements alignés sur Polyamor (2026-11-06)
+
+- Le bandeau défilant est **fixé en bas de l'écran** pendant tout le scroll (Polyamor : `fixed-position-container`).
+- Pas de **fond blanc visible** quand on tire la page vers le haut : `overscroll-behavior-y: none` et fond noir sur l'accueil (Polyamor : `page-fixed-bg-container`).
 - [ ] Texte de présentation définitif (section intro de `index.html`)
 - [ ] Liens réseaux sociaux (`data.js` → `contact.socials`)
 - [ ] Mentions légales : forme juridique, SIRET, adresse, hébergeur

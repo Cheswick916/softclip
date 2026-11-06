@@ -45,21 +45,16 @@ window.SOFTCLIP = {
      - scene   : "electronic" ou "classical" → sert au filtre
      - image   : chemin vers une photo (img/artists/...) ou null
      - links   : liens plateformes (soundcloud, spotify, instagram, etc.)
-     Les noms ci-dessous sont des PLACEHOLDERS inventés.
+     Noms réels : nappau, candyboy. Le 3e nom n'est pas encore connu.
+     Rôle, ville, scène, bio, liens et photo restent à confirmer [TODO].
      ------------------------------------------------------------------------ */
   artists: [
-    { id: "SC-001", name: "Artiste Un", role: "DJ / Producer", scene: "electronic", city: "Paris", image: null,
+    { id: "SC-001", name: "nappau", role: "[TODO] rôle", scene: "electronic", city: "[TODO] ville", image: null,
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
-    { id: "SC-002", name: "Artiste Deux", role: "Live act", scene: "electronic", city: "Lyon", image: null,
-      bio: "[TODO] Bio courte.", links: { soundcloud: "#", spotify: "#" } },
-    { id: "SC-003", name: "Ensemble Trois", role: "Quatuor à cordes", scene: "classical", city: "Bruxelles", image: null,
-      bio: "[TODO] Bio courte.", links: { youtube: "#", instagram: "#" } },
-    { id: "SC-004", name: "Artiste Quatre", role: "DJ", scene: "electronic", city: "Marseille", image: null,
-      bio: "[TODO] Bio courte.", links: { soundcloud: "#" } },
-    { id: "SC-005", name: "Soliste Cinq", role: "Piano", scene: "classical", city: "Genève", image: null,
-      bio: "[TODO] Bio courte.", links: { spotify: "#", youtube: "#" } },
-    { id: "SC-006", name: "Artiste Six", role: "Producer / Live", scene: "electronic", city: "Berlin", image: null,
-      bio: "[TODO] Bio courte.", links: { soundcloud: "#", instagram: "#" } },
+    { id: "SC-002", name: "candyboy", role: "[TODO] rôle", scene: "electronic", city: "[TODO] ville", image: null,
+      bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
+    { id: "SC-003", name: "[Artiste 3]", role: "[TODO] rôle", scene: "electronic", city: "[TODO] ville", image: null,
+      bio: "[TODO] Nom et bio à venir.", links: {} },
   ],
 
   /* ------------------------------------------------------------------------
@@ -70,11 +65,10 @@ window.SOFTCLIP = {
      - artist  : id d'un artiste ci-dessus
      - tickets : lien billetterie ou null
      ------------------------------------------------------------------------ */
+  // [TODO] Dates d'EXEMPLE pour montrer le rendu — à remplacer par les vraies.
   dates: [
-    { date: "2026-11-21", artist: "SC-001", venue: "[TODO] Club", city: "Paris", country: "FR", tickets: "#" },
-    { date: "2026-11-28", artist: "SC-003", venue: "[TODO] Salle", city: "Bruxelles", country: "BE", tickets: "#" },
-    { date: "2026-12-05", artist: "SC-002", venue: "[TODO] Festival", city: "Lyon", country: "FR", tickets: null },
-    { date: "2026-12-12", artist: "SC-006", venue: "[TODO] Club", city: "Berlin", country: "DE", tickets: "#" },
-    { date: "2027-01-16", artist: "SC-005", venue: "[TODO] Auditorium", city: "Genève", country: "CH", tickets: "#" },
+    { date: "2026-11-21", artist: "SC-001", venue: "[Exemple] Club", city: "Paris", country: "FR", tickets: "#" },
+    { date: "2026-12-05", artist: "SC-002", venue: "[Exemple] Festival", city: "Lyon", country: "FR", tickets: null },
+    { date: "2026-12-12", artist: "SC-003", venue: "[Exemple] Club", city: "Berlin", country: "DE", tickets: "#" },
   ],
 };
