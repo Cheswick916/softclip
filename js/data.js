@@ -55,6 +55,9 @@ window.SOFTCLIP = {
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
     { id: "SC-003", name: "[Artiste 3]", role: "[TODO] rôle", scene: "electronic", city: "[TODO] ville", image: null,
       bio: "[TODO] Nom et bio à venir.", links: {} },
+    // EXEMPLE fictif (scène classique, pour montrer le filtre) — à remplacer ou supprimer.
+    { id: "SC-004", name: "[Exemple] Ensemble", role: "Quatuor à cordes", scene: "classical", city: "[TODO] ville", image: null,
+      bio: "Artiste d'exemple : remplacer par un vrai profil du roster.", links: { youtube: "#", spotify: "#" } },
   ],
 
   /* ------------------------------------------------------------------------
