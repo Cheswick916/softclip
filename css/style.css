@@ -77,8 +77,8 @@ a { color: inherit; }
   background: var(--ink); color: #fff;
   display: grid; place-items: center;
 }
-.hero::before {               /* grain sur fond noir */
-  content: ""; position: absolute; inset: 0; background-image: var(--grain);
+.hero::before {               /* grain sur fond noir, AU-DESSUS des objets (texture + raccord des photos) */
+  content: ""; position: absolute; inset: 0; z-index: 4; background-image: var(--grain);
   opacity: .35; mix-blend-mode: screen; pointer-events: none;
 }
 /* Emplacement photo/vidéo de fond (Polyamor : photo de foule).
@@ -98,12 +98,14 @@ body.rough .hero__logo .is-rough { opacity: 1; }
 .wave line { stroke: var(--clip); stroke-width: 3; stroke-dasharray: 0 10; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
 /* objets flottants cliquables (équivalent des objets étiquetés Polyamor) */
+/* Énergie grunge : les objets penchent gauche/droite PAR À-COUPS
+   (steps → pas d'interpolation, comme une animation image par image). */
 .obj {
   position: absolute; z-index: 3; text-decoration: none; color: #fff;
-  animation: float 7s var(--ease) infinite alternate; will-change: transform;
+  animation: jolt 2.4s steps(1, end) infinite; will-change: transform;
 }
-.obj__art { transition: transform .45s var(--ease); }
-.obj:hover .obj__art, .obj:focus-visible .obj__art { transform: scale(1.08) rotate(-4deg); }
+.obj__art { display: block; transition: transform .16s steps(2, end); }
+.obj:hover .obj__art, .obj:focus-visible .obj__art { transform: scale(1.08); }
 .obj__tag {
   position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%);
   font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .06em;
@@ -111,11 +113,52 @@ body.rough .hero__logo .is-rough { opacity: 1; }
   border: 1px solid var(--clip); transition: background .2s;
 }
 .obj:hover .obj__tag { background: var(--clip); }
-.obj--switch { top: 16%; left: 8%; animation-duration: 6s; }
-.obj--knob   { top: 14%; right: 9%; animation-delay: -2s; }
-.obj--tape   { bottom: 20%; left: 13%; animation-delay: -4s; animation-duration: 8s; }
-.obj--card   { bottom: 18%; right: 12%; animation-delay: -1s; }
-@keyframes float { from { transform: translate3d(0,0,0) rotate(-2deg); } to { transform: translate3d(0,-14px,0) rotate(2deg); } }
+.obj--switch { top: 16%; left: 8%; animation-duration: 2.1s; }
+.obj--knob   { top: 14%; right: 9%; animation-delay: -.7s; animation-duration: 2.7s; }
+.obj--tape   { bottom: 11%; left: 7%; animation-delay: -1.3s; animation-duration: 2.3s; }
+.obj--card   { bottom: 9%; right: 8%; animation-delay: -.4s; animation-duration: 2.9s; }
+@keyframes jolt {
+  0%   { transform: rotate(-4deg); }
+  18%  { transform: rotate(3deg) translateY(-3px); }
+  31%  { transform: rotate(-1.5deg); }
+  52%  { transform: rotate(5deg) translateY(-2px); }
+  66%  { transform: rotate(-3deg) translateY(1px); }
+  83%  { transform: rotate(1deg); }
+}
+
+/* Cassette : photo + 2 bobines qui tournent par à-coups au survol.
+   Positions en % du cadre de la photo (calculées depuis les calques PSD). */
+.tape { position: relative; width: clamp(130px, 13vw, 200px); border-radius: 4% / 6%; }
+.tape__base { width: 100%; height: auto; border-radius: inherit; }
+.reel { position: absolute; width: 14.07%; height: auto; }
+.reel--l { left: 22.49%; top: 34.9%; }
+.reel--r { left: 64.14%; top: 35.34%; }
+.obj--tape:hover .reel, .obj--tape:focus-visible .reel { animation: reel-spin .9s steps(1, end) infinite; }
+.obj--tape:hover .reel--r { animation-delay: -.12s; }
+@keyframes reel-spin {
+  0% { transform: rotate(0deg); }   14% { transform: rotate(38deg); }  27% { transform: rotate(95deg); }
+  41% { transform: rotate(130deg); } 55% { transform: rotate(205deg); } 69% { transform: rotate(250deg); }
+  83% { transform: rotate(318deg); }
+}
+
+/* Pédale : potard qui tourne par à-coups + LED qui s'allume au survol */
+.pedal { position: relative; width: clamp(78px, 7.5vw, 112px); }
+.pedal__base { width: 100%; height: auto; }
+.pedal__knob { position: absolute; left: 30.46%; top: 6.75%; width: 39.5%; height: auto; }
+.pedal__led {
+  position: absolute; left: 49.8%; top: 57.9%; width: 9%; aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%); opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 18%, #ff3b6b 38%, rgba(255,59,107,.55) 60%, transparent 72%);
+  box-shadow: 0 0 10px 4px rgba(255,59,107,.55), 0 0 26px 10px rgba(255,59,107,.25);
+}
+.obj--card:hover .pedal__knob, .obj--card:focus-visible .pedal__knob { animation: knob-twist 1.1s steps(1, end) infinite; }
+.obj--card:hover .pedal__led, .obj--card:focus-visible .pedal__led { animation: led-flicker .7s steps(1, end) infinite; }
+@keyframes knob-twist {
+  0% { transform: rotate(0deg); }    15% { transform: rotate(-55deg); } 28% { transform: rotate(-20deg); }
+  42% { transform: rotate(70deg); }  57% { transform: rotate(35deg); }  71% { transform: rotate(120deg); }
+  86% { transform: rotate(60deg); }
+}
+@keyframes led-flicker { 0% { opacity: 1; } 22% { opacity: .55; } 30% { opacity: 1; } 64% { opacity: .8; } 71% { opacity: .25; } 78% { opacity: 1; } }
 
 /* toggle soft/rough */
 .switch { cursor: pointer; background: none; border: 0; padding: 0; color: inherit; }
@@ -137,7 +180,8 @@ body.rough .switch .lbl-soft { fill: rgba(255,255,255,.45); }
   display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; pointer-events: none;
 }
 .hero__words .words { display: grid; grid-template-columns: repeat(3, auto); gap: 2px 18px; color: var(--clip); }
-.hero__words .legal { display: grid; gap: 2px; text-align: right; pointer-events: auto; }
+.hero__words { justify-content: center; }
+.hero__words .legal { display: flex; gap: 18px; pointer-events: auto; }
 .hero__words .legal a { color: var(--clip); text-decoration: none; }
 .hero__words .legal a:hover { text-decoration: underline; }
 
@@ -161,9 +205,10 @@ body:has(.marquee) { padding-bottom: 45px; } /* le footer reste visible au-dessu
   .obj svg { width: 64px; height: auto; }
   .obj--switch { top: 13%; left: 5%; }
   .obj--knob { top: 12%; right: 6%; }
-  .obj--tape { bottom: 24%; left: 6%; }
-  .obj--card { bottom: 23%; right: 6%; }
-  .hero__words .words { grid-template-columns: repeat(2, auto); }
+  .obj--tape { bottom: 15%; left: 5%; }
+  .obj--card { bottom: 13%; right: 6%; }
+  .tape { width: 120px; }
+  .pedal { width: 68px; }
 }
 
 /* ---------- SECTIONS ---------- */
@@ -173,6 +218,16 @@ body:has(.marquee) { padding-bottom: 45px; } /* le footer reste visible au-dessu
 .h1 { font-size: clamp(48px, 10vw, 150px); font-weight: 800; letter-spacing: -.055em; line-height: .88; margin: 0; }
 .h2 { font-size: clamp(34px, 6vw, 84px); font-weight: 800; letter-spacing: -.05em; line-height: .9; margin: 0; }
 .lead { font-size: clamp(18px, 2vw, 24px); line-height: 1.35; letter-spacing: -.01em; max-width: 34ch; margin: 0; }
+.lead--wide { max-width: none; }
+
+/* Tiroir contact sur fond noir (accueil) : on inverse les traits et boutons */
+.section--ink .mail-list li { border-top-color: rgba(255,255,255,.35); }
+.section--ink .mail-list a:hover { color: var(--clip); }
+.section--ink .form input, .section--ink .form textarea { border-color: rgba(255,255,255,.45); }
+.section--ink .chips span { border-color: rgba(255,255,255,.45); }
+.section--ink .chips input:checked + span { background: #fff; color: var(--ink); }
+.section--ink .btn--solid { background: #fff; color: var(--ink); border-color: #fff; }
+.section--ink .btn--solid:hover { background: var(--clip); border-color: var(--clip); }
 .page-top { padding-top: 120px; }
 
 .btn {
@@ -224,7 +279,16 @@ li.open .artist__panel { grid-template-rows: 1fr; }
 .artist__body { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(0, 320px); gap: 16px; padding: 0 0 26px; }
 .artist__body p { margin: 0; font-size: 17px; line-height: 1.45; max-width: 52ch; }
 .artist__links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
-.artist__photo { aspect-ratio: 4 / 5; background: var(--paper-2); border-radius: 4px; object-fit: cover; width: 100%; }
+/* Photo artiste "fondue" dans l'encart : N&B contrasté, multipliée sur le
+   papier, bords qui s'évanouissent. Il suffit de renseigner `image` dans data.js. */
+.artist__photo {
+  aspect-ratio: 4 / 5; width: 100%; object-fit: cover; border-radius: 4px;
+  filter: grayscale(1) contrast(1.15) brightness(1.05);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(120% 95% at 50% 40%, #000 55%, transparent 100%);
+          mask-image: radial-gradient(120% 95% at 50% 40%, #000 55%, transparent 100%);
+}
+.artist__photo--ph { background: var(--paper-2); filter: none; mix-blend-mode: normal; }
 .artist__photo--ph { display: grid; place-items: center; color: var(--mute); }
 @media (max-width: 760px) {
   .artist { grid-template-columns: 1fr; gap: 4px; }

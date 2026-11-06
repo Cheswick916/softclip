@@ -11,31 +11,26 @@
 window.SOFTCLIP = {
   brand: {
     name: "softclip",
-    fullName: "Softclip Management",
-    domain: "softclip.com",
+    // Agence 360° : management / label / publishing (retour client 2026-11-06).
+    fullName: "Softclip Music",
+    domain: "softclip.com", // [TODO] à confirmer : l'email est en @softclipmusic.com
     // Phrase courte (balise description / partages réseaux).
-    tagline: "Management d'artistes. Garder l'énergie, le caractère et les imperfections — et leur donner une forme.",
-    // Mots affichés dans les coins du hero (équivalent des mots éparpillés
-    // de la home Polyamor). Gardez 6 à 8 mots courts.
-    heroWords: ["garder", "l'énergie", "le", "caractère", "donner", "une forme"],
-    // Bandeau défilant en bas du hero.
-    marquee: ["brut → forme", "soft clipping", "talent management", "new wave ✕ classique", "keep the character"],
+    tagline: "Agence 360° et maison d'édition indépendante. Un accompagnement artistique sur mesure, de la création à la sortie, de la promotion à la scène.",
+    taglineEN: "Independent 360° music agency & publisher. Full artistic support, from concept to release, promotion, and touring.",
+    // Bandeau défilant (fixé en bas de l'écran).
+    marquee: ["management", "label", "publishing", "production", "promotion"],
   },
 
   contact: {
-    // Adresses issues du moodboard.
     emails: [
-      { label: "Management", address: "management@softclip.com" },
-      { label: "Antoine", address: "antoine@softclip.com" },
+      { label: "Management", address: "antoine@softclipmusic.com" },
     ],
     city: "[TODO] Ville",
-    socials: [
-      { label: "Instagram", url: "https://instagram.com/" }, // [TODO] vrai lien
-      { label: "SoundCloud", url: "https://soundcloud.com/" }, // [TODO]
-      { label: "YouTube", url: "https://youtube.com/" }, // [TODO]
-    ],
+    // Pas de réseaux sociaux pour l'instant (retour client). Format si besoin :
+    // { label: "Instagram", url: "https://instagram.com/..." }
+    socials: [],
     // Types de demande proposés dans le formulaire de contact.
-    requestTypes: ["Booking", "Management", "Presse", "Partenariat", "Démo / candidature"],
+    requestTypes: ["Booking", "Management", "Label", "Publishing", "Presse", "Démo / candidature"],
   },
 
   /* ------------------------------------------------------------------------

@@ -15,7 +15,6 @@
   const NAV = [
     { href: "index.html", label: "Accueil", key: "home" },
     { href: "artists.html", label: "Artistes", key: "artists" },
-    { href: "index.html#dates", label: "Dates", key: "dates" },
     { href: "contact.html", label: "Contact", key: "contact" },
   ];
   const nav = $("#nav");
@@ -33,15 +32,12 @@
         <span>© ${new Date().getFullYear()} ${esc(D.brand.fullName)}</span>
         <div class="footer__links">
           ${D.contact.socials.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("")}
-          <a href="mailto:${esc(D.contact.emails[0].address)}">${esc(D.contact.emails[0].address)}</a>
           <a href="legal.html">Mentions légales</a>
         </div>
       </div>`;
   }
 
-  /* ---------- HERO : mots des coins + bandeau ---------- */
-  const words = $("#heroWords");
-  if (words) words.innerHTML = D.brand.heroWords.map((w, i) => `<span>${String(i + 1).padStart(2, "0")} ${esc(w)}</span>`).join("");
+  /* ---------- HERO : bandeau ---------- */
   const track = $("#marquee");
   if (track) {
     const items = D.brand.marquee.map((m) => `<span>${esc(m)}</span>`).join("");

@@ -9,7 +9,38 @@ Ce document garde le contexte du projet pour continuer à l'adapter. À lire ava
 - **Public** : assez technique pour la scène new wave / électronique, assez sobre pour démarcher des partenaires en musique classique.
 - **Références visuelles** : texture tissu (adult crew), lettres très serrées mais lisibles, toggle switch, module clipper analogique, petit personnage (tête = fader vu de face, à faire), ligne rose pointillée de la courbe de clipping.
 - **Site** : une DA « à la Polyamor », avec les pages home, artists et contacts. Autre référence : hiddengemslibrary.com.
-- **Domaine** : softclip.com (choisi le 2026-11-06 à la place de softclip.net, qui figure dans le moodboard). **Emails** : antoine@softclip.com, management@softclip.com.
+- **Domaine** : softclip.com (choisi le 2026-11-06 à la place de softclip.net, qui figure dans le moodboard). **Email** (retour client) : Management → antoine@softclipmusic.com. ⚠️ Le domaine de l'email (softclipmusic.com) n'est pas le même que celui du site (softclip.com) : à confirmer.
+
+## Retour client n°1 (`NOTE _ SOFTCLIP MUSIC - WEBSITE.pdf`, 2026-11-06)
+
+La structure s'appelle **Softclip Music** : c'est une **agence 360°** (management, label, publishing), pas seulement du management.
+
+| Retour | Fait |
+|---|---|
+| Garder les boutons SOFT/ROUGH et DRIVE | ✅ |
+| Retirer les petites indications en bas à gauche du hero (01 garder…) | ✅ |
+| Objets Artistes / Booking : garder, mais sans le mot « softclip » dessus (trop de répétition) | ✅ remplacés par les photos cassette + pédale. ⚠️ La pédale porte encore « Softclip » en script dans l'asset |
+| Bandeau : management / label / publishing / production / promotion | ✅ |
+| « brut → forme » devient « Notre roster » (EN : « Our roster »), avec le texte 360° | ✅ en FR. Texte EN rangé dans `data.js` (`taglineEN`) et en commentaire dans `index.html` |
+| Remplacer le tiroir Dates par le tiroir Contact | ✅ section `#contact` de l'accueil. Le code des dates est conservé |
+| Footer : seulement les mentions légales, sans email ni réseaux | ✅ |
+| Mentions légales classiques à remplir après validation INPI | ⏳ `legal.html` |
+| Artistes : photo stylée et fondue dans l'encart, plus une petite description | ✅ prêt en CSS (N&B, multiply, bords fondus) : il suffit de renseigner `image` dans `data.js` |
+| « ? » qui passe seul à la ligne sur le CTA démo | ✅ espace insécable |
+| Contact : retirer la mention sous « Envoyer » | ✅ |
+
+**À prévoir plus tard (retour client)** :
+- À la place des Dates, un tiroir **Publishing** avec les liens vers les sorties.
+- En bas, le lien vers la **playlist Spotify** de toutes les sorties de la boîte.
+- Une **version anglaise**.
+
+## Objets du hero (photos en calques, 2026-11-06)
+
+Les sources sont dans `assets/cassette/` et `assets/sc module/` (PSD et PNG en 6000 px). Les versions web, allégées de 8 Mo à 94 Ko, sont dans `img/objects/`.
+- **Cassette** (→ Artistes) : `cassette.jpg` + `reel-gauche.png` / `reel-droite.png`. Au survol, les bobines tournent par à-coups.
+- **Pédale** (→ Booking, vers le tiroir contact) : `pedal.jpg` + `pedal-knob.png`, avec une LED en CSS. Au survol, le potard tourne par à-coups et la LED clignote.
+- Tous les objets du hero penchent à gauche et à droite **par à-coups** (`steps()`, énergie grunge).
+- Les JPEG sont aplatis sur la couleur du hero (#0e0e0e). Pour changer un objet, réexporter au même cadrage, ou recalculer les positions en % dans `style.css` (`.reel--l`, `.pedal__knob`…).
 
 ## Le site de référence : polyamorberlin.com (analysé le 2026-11-06)
 
