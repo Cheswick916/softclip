@@ -9,7 +9,7 @@ Ce document garde le contexte du projet pour continuer à l'adapter. À lire ava
 - **Public** : assez technique pour la scène new wave / électronique, assez sobre pour démarcher des partenaires en musique classique.
 - **Références visuelles** : texture tissu (adult crew), lettres très serrées mais lisibles, toggle switch, module clipper analogique, petit personnage (tête = fader vu de face, à faire), ligne rose pointillée de la courbe de clipping.
 - **Site** : une DA « à la Polyamor », avec les pages home, artists et contacts. Autre référence : hiddengemslibrary.com.
-- **Domaine** : softclip.net. **Emails** : antoine@softclip.net, management@softclip.net.
+- **Domaine** : softclip.com (choisi le 2026-11-06 à la place de softclip.net, qui figure dans le moodboard). **Emails** : antoine@softclip.com, management@softclip.com.
 
 ## Le site de référence : polyamorberlin.com (analysé le 2026-11-06)
 
@@ -75,5 +75,5 @@ Pour voir le site, ouvre `index.html` dans un navigateur. Il n'y a pas de serveu
 - **Formulaire avec backend** (Formspree, Netlify Forms…) au lieu du `mailto:`.
 - **Version anglaise** : dupliquer `data.js` en `data.en.js`.
 - **Shop / merch** si besoin.
-- **Hébergement** : Netlify, Vercel ou GitHub Pages fonctionnent tels quels (site statique), avec le domaine softclip.net.
+- **Hébergement** : Netlify, Vercel ou GitHub Pages fonctionnent tels quels (site statique), avec le domaine softclip.com.
 - **SEO** : le contenu est injecté en JS. Si le référencement devient important, générer le HTML statique.

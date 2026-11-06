@@ -12,7 +12,7 @@ window.SOFTCLIP = {
   brand: {
     name: "softclip",
     fullName: "Softclip Management",
-    domain: "softclip.net",
+    domain: "softclip.com",
     // Phrase courte (balise description / partages réseaux).
     tagline: "Management d'artistes. Garder l'énergie, le caractère et les imperfections — et leur donner une forme.",
     // Mots affichés dans les coins du hero (équivalent des mots éparpillés
@@ -25,8 +25,8 @@ window.SOFTCLIP = {
   contact: {
     // Adresses issues du moodboard.
     emails: [
-      { label: "Management", address: "management@softclip.net" },
-      { label: "Antoine", address: "antoine@softclip.net" },
+      { label: "Management", address: "management@softclip.com" },
+      { label: "Antoine", address: "antoine@softclip.com" },
     ],
     city: "[TODO] Ville",
     socials: [

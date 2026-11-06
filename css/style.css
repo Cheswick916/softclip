@@ -121,6 +121,10 @@ body.rough .hero__logo .is-rough { opacity: 1; }
 .switch { cursor: pointer; background: none; border: 0; padding: 0; color: inherit; }
 .switch svg .lever { transform-origin: 50px 60px; transition: transform .35s var(--ease); transform: rotate(-24deg); }
 body.rough .switch svg .lever { transform: rotate(24deg); }
+/* le mot actif (SOFT ou RGH) est en rose, l'autre en blanc atténué */
+.switch text { fill: rgba(255,255,255,.45); transition: fill .25s; }
+.switch .lbl-soft, body.rough .switch .lbl-rough { fill: var(--clip); }
+body.rough .switch .lbl-soft { fill: rgba(255,255,255,.45); }
 
 /* knob = drive */
 .knob { cursor: grab; touch-action: none; background: none; border: 0; padding: 0; }
