@@ -45,13 +45,13 @@ window.SOFTCLIP = {
      - scene   : "electronic" ou "classical" → sert au filtre
      - image   : chemin vers une photo (img/artists/...) ou null
      - links   : liens plateformes (soundcloud, spotify, instagram, etc.)
-     Noms réels : nappau, candyboy. Le 3e nom n'est pas encore connu.
+     Noms anonymisés pour la preview ([Artiste 1], [Artiste 2], [Artiste 3]).
      Rôle, ville, scène, bio, liens et photo restent à confirmer [TODO].
      ------------------------------------------------------------------------ */
   artists: [
-    { id: "SC-001", name: "nappau", role: "[TODO] rôle", scene: "electronic", city: "[TODO] ville", image: null,
+    { id: "SC-001", name: "[Artiste 1]", role: "[TODO] rôle", scene: "electronic", city: "[TODO] ville", image: null,
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
-    { id: "SC-002", name: "candyboy", role: "[TODO] rôle", scene: "electronic", city: "[TODO] ville", image: null,
+    { id: "SC-002", name: "[Artiste 2]", role: "[TODO] rôle", scene: "electronic", city: "[TODO] ville", image: null,
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
     { id: "SC-003", name: "[Artiste 3]", role: "[TODO] rôle", scene: "electronic", city: "[TODO] ville", image: null,
       bio: "[TODO] Nom et bio à venir.", links: {} },

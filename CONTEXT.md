@@ -54,7 +54,7 @@ Pour voir le site, ouvre `index.html` dans un navigateur. Il n'y a pas de serveu
 
 ## À faire (contenu)
 
-- [x] Roster : **nappau**, **candyboy**, plus un 3e artiste (nom à venir)
+- [x] Roster : 3 artistes réels, anonymisés pour la preview ([Artiste 1] à [Artiste 3]) + 1 exemple classique
 - [ ] Compléter les artistes dans `data.js` : nom du 3e, rôles, villes, scène (électronique ou classique), bios, liens, photos dans `img/artists/`
 - [ ] Remplacer les 3 dates d'exemple par les vraies
 
