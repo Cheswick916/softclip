@@ -88,12 +88,12 @@
     start();
 
     const knob = $("#knob");
-    const rot = $(".knob__rot", knob);
     const MIN = 0.3, MAX = 6;
     const setDrive = (v) => {
       drive = Math.min(MAX, Math.max(MIN, v));
       const pct = (drive - MIN) / (MAX - MIN);
-      rot.style.transform = `rotate(${-135 + pct * 270}deg)`;
+      // les potards du module lisent --drive-rot (chacun avec son propre coef)
+      knob.style.setProperty("--drive-rot", `${Math.round(pct * 18) * 15}deg`); // crans de 15° : saccadé
       knob.setAttribute("aria-valuenow", drive.toFixed(1));
       $(".obj__tag", knob.closest(".obj")).textContent = `drive ${Math.round(pct * 100)}%`;
       if (reduced || !raf) draw();

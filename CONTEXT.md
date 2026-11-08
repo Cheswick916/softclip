@@ -39,7 +39,10 @@ La structure s'appelle **Softclip Music** : c'est une **agence 360°** (manageme
 Les sources sont dans `assets/cassette/` et `assets/sc module/` (PSD et PNG en 6000 px). Les versions web, allégées de 8 Mo à 94 Ko, sont dans `img/objects/`.
 - **Cassette** (→ Artistes) : `cassette.jpg` + `reel-gauche.png` / `reel-droite.png`. Au survol, les bobines tournent par à-coups.
 - **Pédale** (→ Booking, vers le tiroir contact) : `pedal.jpg` + `pedal-knob.png`, avec une LED en CSS. Au survol, le potard tourne par à-coups et la LED clignote.
+- **Module drive** (→ réglage « drive » de la courbe, 2026-11-08) : `drive.jpg` + 6 potards `drive-pot1..6.png` + 2 switchs `drive-sw1/2.png`. Quand on le glisse (ou à la molette / aux flèches), les 6 potards tournent par crans de 15°, chacun avec son propre coefficient (`--k`). Au survol, les potards tressautent et les switchs HI/LO claquent (retournés autour de l'écrou).
+- Les étiquettes (Artistes, Booking, drive, soft) sont posées **sous** les objets.
 - Tous les objets du hero penchent à gauche et à droite **par à-coups** (`steps()`, énergie grunge).
+- ⚠️ Marques visibles dans les photos : DENON (cassette), LIVEWIRE (module drive), et « Softclip » en script sur la pédale.
 - Les JPEG sont aplatis sur la couleur du hero (#0e0e0e). Pour changer un objet, réexporter au même cadrage, ou recalculer les positions en % dans `style.css` (`.reel--l`, `.pedal__knob`…).
 
 ## Le site de référence : polyamorberlin.com (analysé le 2026-11-06)
