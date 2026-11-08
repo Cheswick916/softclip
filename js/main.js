@@ -95,13 +95,34 @@
       // les potards du module lisent --drive-rot (chacun avec son propre coef)
       knob.style.setProperty("--drive-rot", `${Math.round(pct * 18) * 15}deg`); // crans de 15° : saccadé
       knob.setAttribute("aria-valuenow", drive.toFixed(1));
-      $(".obj__tag", knob.closest(".obj")).textContent = `drive ${Math.round(pct * 100)}%`;
+      $(".obj__tag", knob.closest(".obj")).textContent = `drive ${Math.round(pct * 100)}% ↕`;
       if (reduced || !raf) draw();
     };
     setDrive(drive);
-    let y0 = 0, d0 = 0;
-    knob.addEventListener("pointerdown", (e) => { knob.setPointerCapture(e.pointerId); y0 = e.clientY; d0 = drive; });
-    knob.addEventListener("pointermove", (e) => { if (knob.hasPointerCapture(e.pointerId)) setDrive(d0 + (y0 - e.clientY) / 30); });
+    // Glisser haut/bas = réglage fin. Clic / tap / Entrée = +1 cran (reboucle au min).
+    // preventDefault sur pointerdown : sinon le navigateur lance le "glisser
+    // une image" natif sur les photos du module et annule le geste.
+    const NOTCH = (MAX - MIN) / 6;
+    let y0 = 0, d0 = 0, dragged = false;
+    knob.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      knob.setPointerCapture(e.pointerId);
+      y0 = e.clientY; d0 = drive; dragged = false;
+    });
+    knob.addEventListener("pointermove", (e) => {
+      if (!knob.hasPointerCapture(e.pointerId)) return;
+      if (!dragged && Math.abs(y0 - e.clientY) < 4) return; // petit seuil : un tap n'est pas un glisser
+      dragged = true;
+      knob.classList.add("is-dragging");
+      setDrive(d0 + (y0 - e.clientY) / 30);
+    });
+    const endDrag = () => knob.classList.remove("is-dragging");
+    knob.addEventListener("pointerup", endDrag);
+    knob.addEventListener("pointercancel", endDrag);
+    knob.addEventListener("click", () => {
+      if (dragged) { dragged = false; return; }
+      setDrive(drive >= MAX - 0.01 ? MIN : drive + NOTCH);
+    });
     knob.addEventListener("wheel", (e) => { e.preventDefault(); setDrive(drive - Math.sign(e.deltaY) * 0.3); }, { passive: false });
     knob.addEventListener("keydown", (e) => {
       const step = { ArrowUp: 0.3, ArrowRight: 0.3, ArrowDown: -0.3, ArrowLeft: -0.3 }[e.key];

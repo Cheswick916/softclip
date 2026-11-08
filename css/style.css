@@ -110,23 +110,27 @@ body.rough .hero__logo .is-rough { opacity: 1; }
 /* objets flottants cliquables (équivalent des objets étiquetés Polyamor) */
 /* Énergie grunge : les objets penchent gauche/droite PAR À-COUPS
    (steps → pas d'interpolation, comme une animation image par image). */
-.obj {
-  position: absolute; z-index: 3; text-decoration: none; color: #fff;
-  animation: jolt 2.4s steps(1, end) infinite; will-change: transform;
+/* Seul l'objet (.obj__art) penche ; l'étiquette reste fixe, décorrélée.
+   Durées / décalages par objet via --jd / --jdelay. */
+.obj { position: absolute; z-index: 3; text-decoration: none; color: #fff; }
+.obj__art {
+  display: block; will-change: transform;
+  animation: jolt var(--jd, 2.4s) steps(1, end) var(--jdelay, 0s) infinite;
+  transition: scale .16s steps(2, end);
 }
-.obj__art { display: block; transition: transform .16s steps(2, end); }
-.obj:hover .obj__art, .obj:focus-visible .obj__art { transform: scale(1.08); }
-.obj__tag {   /* étiquette posée SOUS l'objet (ne masque plus la photo) */
-  position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%);
+/* `scale` (propriété séparée) : le zoom au survol se cumule avec l'à-coup */
+.obj:hover .obj__art, .obj:focus-visible .obj__art { scale: 1.08; }
+.obj__tag {   /* étiquette juste sous l'objet, immobile */
+  position: absolute; z-index: 1; left: 50%; top: calc(100% - 2px); transform: translateX(-50%);
   font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .06em;
   background: #fff; color: var(--ink); padding: 4px 9px; border-radius: var(--radius); white-space: nowrap;
   border: 1px solid var(--clip); transition: background .2s;
 }
 .obj:hover .obj__tag { background: var(--clip); }
-.obj--switch { top: 16%; left: 8%; animation-duration: 2.1s; }
-.obj--knob   { top: 10%; right: 4%; animation-delay: -.7s; animation-duration: 2.7s; }
-.obj--tape   { bottom: 15%; left: 7%; animation-delay: -1.3s; animation-duration: 2.3s; }
-.obj--card   { bottom: 14%; right: 8%; animation-delay: -.4s; animation-duration: 2.9s; }
+.obj--switch { top: 16%; left: 8%; --jd: 2.1s; }
+.obj--knob   { top: 10%; right: 4%; --jd: 2.7s; --jdelay: -.7s; }
+.obj--tape   { bottom: 15%; left: 7%; --jd: 2.3s; --jdelay: -1.3s; }
+.obj--card   { bottom: 14%; right: 8%; --jd: 2.9s; --jdelay: -.4s; }
 @keyframes jolt {
   0%   { transform: rotate(-4deg); }
   18%  { transform: rotate(3deg) translateY(-3px); }
@@ -183,7 +187,11 @@ body.rough .switch .lbl-soft { fill: rgba(255,255,255,.45); }
    Positions en % du cadre de la photo (calculées depuis les calques PSD). */
 .knob { cursor: grab; touch-action: none; background: none; border: 0; padding: 0; }
 .knob:active { cursor: grabbing; }
-.drive { position: relative; width: clamp(84px, 7vw, 112px); }
+.drive { position: relative; width: clamp(84px, 7vw, 112px); cursor: ns-resize; user-select: none; -webkit-user-select: none; }
+/* les photos ne captent pas le pointeur (sinon "glisser l'image" natif) */
+.drive img { pointer-events: none; -webkit-user-drag: none; }
+/* pendant le réglage : on fige les à-coups pour voir les potards suivre */
+.drive.is-dragging, .drive.is-dragging .drive__pot img, .drive.is-dragging .drive__sw { animation: none !important; }
 .drive__base { width: 100%; height: auto; }
 .drive__pot, .drive__sw { position: absolute; }
 .drive__pot { transform: rotate(calc(var(--drive-rot, 0deg) * var(--k, 1))); }
@@ -194,7 +202,7 @@ body.rough .switch .lbl-soft { fill: rgba(255,255,255,.45); }
 .p4 { left: 62.15%; top: 32.53%; width: 22.42%; --k: -1; }
 .p5 { left: 23.20%; top: 52.14%; width: 21.98%; --k: .75; }
 .p6 { left: 70.14%; top: 51.52%; width: 23.31%; --k: -.35; }
-.drive__sw { width: 13.9%; height: auto; transform-origin: 46% 35%; } /* pivot = écrou */
+.drive__sw { width: 13.9%; height: auto; transform-origin: 50% 56%; } /* pivot = centre de l'écrou (mesuré au zoom) */
 .s1 { left: 5.77%; top: 48.23%; }
 .s2 { left: 51.28%; top: 48.29%; width: 13.65%; }
 .obj--knob:hover .drive__pot img, .obj--knob:focus-visible .drive__pot img { animation: pot-twitch .75s steps(1, end) infinite; }
