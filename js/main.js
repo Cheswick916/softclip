@@ -92,7 +92,7 @@
     const setDrive = (v) => {
       drive = Math.min(MAX, Math.max(MIN, v));
       const pct = (drive - MIN) / (MAX - MIN);
-      // les potards du module lisent --drive-rot (chacun avec son propre coef)
+      // le capuchon du potard lit --drive-rot (voir .dial__cap dans style.css)
       knob.style.setProperty("--drive-rot", `${Math.round(pct * 18) * 15}deg`); // crans de 15° : saccadé
       knob.setAttribute("aria-valuenow", drive.toFixed(1));
       $(".obj__tag", knob.closest(".obj")).textContent = `drive ${Math.round(pct * 100)}% ↕`;
@@ -219,15 +219,45 @@
     $("#types").insertAdjacentHTML("beforeend", D.contact.requestTypes.map((t) =>
       `<label><input type="radio" name="type" value="${esc(t)}"${t === wanted ? " checked" : ""}><span>${esc(t)}</span></label>`).join(""));
     if (params.get("artist")) form.message.value = `Bonjour,\n\nDemande de booking pour ${params.get("artist")}.\n\nDate : \nLieu : \nBudget : \n`;
-    // Pas de backend : le formulaire ouvre le client mail. [TODO] brancher
-    // un service (Formspree, Netlify Forms, etc.) si besoin — voir CONTEXT.md.
-    form.addEventListener("submit", (e) => {
+    // Envoi depuis le site : POST /api/contact (fonction Vercel → Resend).
+    // Ajoutés ici pour les 2 formulaires (accueil + contact.html) :
+    //  - un pot de miel anti-spam (champ invisible, ignoré par les humains)
+    //  - une zone de statut lue par les lecteurs d'écran
+    form.insertAdjacentHTML("beforeend",
+      `<label class="hp" aria-hidden="true">Site web<input name="website" tabindex="-1" autocomplete="off"></label>
+       <p class="form-status" role="status" aria-live="polite"></p>`);
+    const status = $(".form-status", form);
+    const btn = $('button[type="submit"]', form);
+    const btnLabel = btn.textContent;
+    const fallback = `<a href="mailto:${esc(D.contact.emails[0].address)}">${esc(D.contact.emails[0].address)}</a>`;
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      const f = new FormData(form);
-      const subject = `[${f.get("type")}] ${f.get("name")}`;
-      const body = `${f.get("message")}\n\n—\n${f.get("name")}\n${f.get("email")}`;
-      location.href = `mailto:${D.contact.emails[0].address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const data = Object.fromEntries(new FormData(form));
+      btn.disabled = true;
+      btn.textContent = "Envoi…";
+      status.className = "form-status";
+      status.textContent = "";
+      try {
+        const r = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const out = await r.json().catch(() => ({}));
+        if (!r.ok || !out.ok) throw new Error(out.error || "L'envoi a échoué.");
+        form.reset();
+        $$('input[name="type"]', form).find((i) => i.value === data.type)?.click(); // garde le type choisi
+        status.classList.add("is-ok");
+        status.textContent = "Message envoyé. On revient vers vous très vite.";
+      } catch (err) {
+        status.classList.add("is-err");
+        status.innerHTML = `${esc(err.message === "Failed to fetch" ? "Connexion impossible." : err.message)} Vous pouvez aussi écrire à ${fallback}.`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = btnLabel;
+      }
     });
   }
 

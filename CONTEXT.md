@@ -39,11 +39,11 @@ La structure s'appelle **Softclip Music** : c'est une **agence 360°** (manageme
 Les sources sont dans `assets/cassette/` et `assets/sc module/` (PSD et PNG en 6000 px). Les versions web, allégées de 8 Mo à 94 Ko, sont dans `img/objects/`.
 - **Cassette** (→ Artistes) : `cassette.jpg` + `reel-gauche.png` / `reel-droite.png`. Au survol, les bobines tournent par à-coups.
 - **Pédale** (→ Booking, vers le tiroir contact) : `pedal.jpg` + `pedal-knob.png`, avec une LED en CSS. Au survol, le potard tourne par à-coups et la LED clignote.
-- **Module drive** (→ réglage « drive » de la courbe, 2026-11-08) : `drive.jpg` + 6 potards `drive-pot1..6.png` + 2 switchs `drive-sw1/2.png`. Glisser haut/bas, la molette ou les flèches font un réglage fin. Un **clic ou un tap** (ou Entrée) monte d'un cran sur 6, et revient au minimum après le maximum. Les 6 potards tournent par crans de 15°, chacun avec son propre coefficient (`--k`). Au survol, les potards tressautent et les switchs HI/LO claquent : ils sont retournés autour du centre de l'écrou, `transform-origin: 50% 56%`, mesuré au zoom. Pendant un glisser, les à-coups sont figés.
+- **Potard drive** (→ réglage « drive » de la courbe, 2026-11-09) : `knob-plate.jpg` (disque de graduation) + `knob-cap.png` (capuchon qui tourne), découpés dans le potard en haut à gauche de `assets/drive module/`. Le client voulait seulement un bouton plus réaliste, pas le module entier : le module avec 6 potards et 2 switchs a été retiré le 2026-11-09. Glisser haut/bas, la molette ou les flèches font un réglage fin ; un **clic ou un tap** monte d'un cran sur 6 et revient au minimum après le maximum. Le capuchon tourne par crans de 15° : min = « 0 », max = « 10 ».
   - Piège : les `<img>` dans un élément qu'on glisse déclenchent le « glisser une image » natif, qui annule le geste. D'où `draggable="false"`, `pointer-events: none` sur les images et `preventDefault()` au `pointerdown`.
 - Les étiquettes (Artistes, Booking, drive, soft) sont **décorrélées** des objets : seul `.obj__art` penche, l'étiquette reste droite juste en dessous.
 - Tous les objets du hero penchent à gauche et à droite **par à-coups** (`steps()`, énergie grunge).
-- ⚠️ Marques visibles dans les photos : DENON (cassette), LIVEWIRE (module drive), et « Softclip » en script sur la pédale.
+- ⚠️ Marques visibles dans les photos : DENON (cassette) et « Softclip » en script sur la pédale.
 - Les JPEG sont aplatis sur la couleur du hero (#0e0e0e). Pour changer un objet, réexporter au même cadrage, ou recalculer les positions en % dans `style.css` (`.reel--l`, `.pedal__knob`…).
 
 ## Le site de référence : polyamorberlin.com (analysé le 2026-11-06)
@@ -107,8 +107,26 @@ Pour voir le site, ouvre `index.html` dans un navigateur. Il n'y a pas de serveu
 
 - Le **personnage** (tête = fader vu de face) comme objet ou mascotte du hero.
 - Objets du hero en **photos détourées** (vrai toggle, vrai knob), comme les objets photo de Polyamor.
-- **Formulaire avec backend** (Formspree, Netlify Forms…) au lieu du `mailto:`.
+- ~~Formulaire avec backend~~ : fait le 2026-11-09, voir « Formulaire de contact » ci-dessous.
 - **Version anglaise** : dupliquer `data.js` en `data.en.js`.
 - **Shop / merch** si besoin.
 - **Hébergement** : Netlify, Vercel ou GitHub Pages fonctionnent tels quels (site statique), avec le domaine softclip.com.
 - **SEO** : le contenu est injecté en JS. Si le référencement devient important, générer le HTML statique.
+
+## Formulaire de contact (envoi depuis le site, 2026-11-09)
+
+Retour client : le message doit partir **du site**, sans ouvrir l'app mail.
+
+- Le formulaire (accueil `#contact` et `contact.html`) envoie en `POST /api/contact`.
+- `api/contact.js` est une **fonction serveur Vercel** sans dépendance. Elle valide les champs, filtre les robots avec un pot de miel (champ caché `website`) et envoie l'email via l'**API Resend** avec un simple `fetch`. « Répondre » dans la boîte mail répond directement à l'expéditeur (`reply_to`).
+- En cas d'échec, le site affiche l'erreur avec l'adresse email en secours. Il n'y a jamais de redirection.
+- ⚠️ **Ne marche que sur Vercel.** En ouvrant `index.html` en local, l'envoi échoue, ce qui est normal.
+
+**Configuration à faire une fois :**
+1. Créer un compte sur resend.com **avec l'adresse qui doit recevoir les messages** (antoine@softclipmusic.com). Tant que le domaine n'est pas vérifié, l'expéditeur de test `onboarding@resend.dev` n'envoie qu'à l'email du compte.
+2. Resend → API Keys → créer une clé (`re_…`).
+3. Vercel → projet softclip → Settings → Environment Variables : ajouter `RESEND_API_KEY` = la clé. Optionnel : `CONTACT_TO` pour un autre destinataire.
+4. Redéployer (Deployments → ⋯ → Redeploy).
+5. Plus tard : vérifier le domaine softclipmusic.com dans Resend (enregistrements DNS), puis ajouter `CONTACT_FROM` = `softclip <contact@softclipmusic.com>`.
+- La liste des types de demande existe en double, dans `js/data.js` (`requestTypes`) et dans `api/contact.js` (`TYPES`). Un type absent côté serveur arrive simplement en « Contact ».
+- Pas de limite de débit pour l'instant. Si du spam passe malgré le pot de miel, ajouter Cloudflare Turnstile ou un rate limit.
