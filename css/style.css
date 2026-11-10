@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOFTCLIP — STYLES
+   SOFTCLIP : STYLES
    Couleurs / typo / espacements centralisés dans :root → modifier ici.
    Perf : uniquement transform/opacity animés, pas de lib JS, pas de
    tracker. Les animations respectent prefers-reduced-motion.
@@ -210,7 +210,7 @@ body.rough .switch .lbl-soft { fill: rgba(255,255,255,.45); }
 .hero__words .legal a { color: var(--clip); text-decoration: none; }
 .hero__words .legal a:hover { text-decoration: underline; }
 
-/* bandeau défilant — fixé en bas de l'écran sur toute la page */
+/* bandeau défilant, fixé en bas de l'écran sur toute la page */
 .marquee {
   position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; overflow: hidden; color: #fff;
   border-top: 1px solid rgba(255,255,255,.15); background: rgba(14,14,14,.82);

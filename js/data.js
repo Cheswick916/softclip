@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOFTCLIP — CONTENU DU SITE
+   SOFTCLIP : CONTENU DU SITE
    --------------------------------------------------------------------------
    C'est le SEUL fichier à modifier pour changer les textes, artistes, dates
    et contacts. Les pages HTML lisent ces données au chargement.
@@ -50,7 +50,7 @@ window.SOFTCLIP = {
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
     { id: "SC-003", name: "[Artiste 3]", role: "[TODO] rôle", scene: "electronic", city: "[TODO] ville", image: null,
       bio: "[TODO] Nom et bio à venir.", links: {} },
-    // EXEMPLE fictif (scène classique, pour montrer le filtre) — à remplacer ou supprimer.
+    // EXEMPLE fictif (scène classique, pour montrer le filtre), à remplacer ou supprimer.
     { id: "SC-004", name: "[Exemple] Ensemble", role: "Quatuor à cordes", scene: "classical", city: "[TODO] ville", image: null,
       bio: "Artiste d'exemple : remplacer par un vrai profil du roster.", links: { youtube: "#", spotify: "#" } },
   ],
@@ -63,7 +63,7 @@ window.SOFTCLIP = {
      - artist  : id d'un artiste ci-dessus
      - tickets : lien billetterie ou null
      ------------------------------------------------------------------------ */
-  // [TODO] Dates d'EXEMPLE pour montrer le rendu — à remplacer par les vraies.
+  // [TODO] Dates d'EXEMPLE pour montrer le rendu, à remplacer par les vraies.
   dates: [
     { date: "2026-11-21", artist: "SC-001", venue: "[Exemple] Club", city: "Paris", country: "FR", tickets: "#" },
     { date: "2026-12-05", artist: "SC-002", venue: "[Exemple] Festival", city: "Lyon", country: "FR", tickets: null },

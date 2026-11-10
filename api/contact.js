@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOFTCLIP — ENVOI DU FORMULAIRE DE CONTACT (fonction serveur Vercel)
+   SOFTCLIP : ENVOI DU FORMULAIRE DE CONTACT (fonction serveur Vercel)
    --------------------------------------------------------------------------
    Le formulaire du site envoie ses champs ici (POST /api/contact, JSON).
    Cette fonction envoie l'email via l'API Resend (https://resend.com),
@@ -50,7 +50,7 @@ module.exports = async (req, res) => {
       from: process.env.CONTACT_FROM || "softclip <onboarding@resend.dev>",
       to: [process.env.CONTACT_TO || "antoine@softclipmusic.com"],
       reply_to: email, // "Répondre" dans la boîte mail répond directement à l'expéditeur
-      subject: `[${type}] ${name} — via softclip`,
+      subject: `[${type}] ${name} (via softclip)`,
       text: `Type : ${type}\nNom : ${name}\nEmail : ${email}\n\n${message}\n`,
     }),
   }).catch((e) => ({ ok: false, status: 0, text: async () => String(e) }));

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOFTCLIP — SCRIPT
+   SOFTCLIP : SCRIPT
    Vanilla JS, aucune dépendance. Chaque bloc ne s'exécute que si
    l'élément correspondant existe sur la page.
    ========================================================================== */
