@@ -44,14 +44,16 @@ window.SOFTCLIP = {
      Rôle, ville, scène, bio, liens et photo restent à confirmer [TODO].
      ------------------------------------------------------------------------ */
   artists: [
-    { id: "SC-001", name: "[Artiste 1]", role: "[TODO] rôle", scene: "electronic", city: "[TODO] ville", image: null,
+    { id: "SC-001", name: "Nappau", role: "Management / Label / Publishing / Booking", scene: "Rap", city: "Marseille", image: null,
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
-    { id: "SC-002", name: "[Artiste 2]", role: "[TODO] rôle", scene: "electronic", city: "[TODO] ville", image: null,
+    { id: "SC-002", name: "Candyboy", role: "Management / Label / Publishing / Booking", scene: "Rap", city: "Marseille", image: null,
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
-    { id: "SC-003", name: "[Artiste 3]", role: "[TODO] rôle", scene: "electronic", city: "[TODO] ville", image: null,
+    { id: "SC-003", name: "Cheswick", role: "Management / Label / Publishing / Booking", scene: "Beatmaker", city: "Paris", image: null,
+      bio: "[TODO] Nom et bio à venir.", links: {} },
+    { id: "SC-004", name: "Mat", role: "Management / Label / Publishing / Booking", scene: "Beatmaker", city: "Paris", image: null,
       bio: "[TODO] Nom et bio à venir.", links: {} },
     // EXEMPLE fictif (scène classique, pour montrer le filtre), à remplacer ou supprimer.
-    { id: "SC-004", name: "[Exemple] Ensemble", role: "Quatuor à cordes", scene: "classical", city: "[TODO] ville", image: null,
+    { id: "SC-005", name: "Tuomas Norvio", role: "Booking (Europe Centrale)", scene: "Electronique", city: "Helsinki", image: null,
       bio: "Artiste d'exemple : remplacer par un vrai profil du roster.", links: { youtube: "#", spotify: "#" } },
   ],
 
