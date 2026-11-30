@@ -37,23 +37,24 @@ window.SOFTCLIP = {
      ARTISTES (roster)
      Équivalent du catalogue numéroté "Records" de Polyamor.
      - id      : numéro de catalogue affiché [SC-001]
-     - scene   : "electronic" ou "classical" → sert au filtre
+     - scene   : "rap", "beatmaker" ou "electronic" → sert au filtre
+                 (doit correspondre aux boutons data-filter de artists.html)
      - image   : chemin vers une photo (img/artists/...) ou null
      - links   : liens plateformes (soundcloud, spotify, instagram, etc.)
      Noms anonymisés pour la preview ([Artiste 1], [Artiste 2], [Artiste 3]).
      Rôle, ville, scène, bio, liens et photo restent à confirmer [TODO].
      ------------------------------------------------------------------------ */
   artists: [
-    { id: "SC-001", name: "Nappau", role: "Management / Label / Publishing / Booking", scene: "Rap", city: "Marseille", image: null,
+    { id: "SC-001", name: "Nappau", role: "Management / Label / Publishing / Booking", scene: "rap", city: "Marseille", image: null,
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
-    { id: "SC-002", name: "Candyboy", role: "Management / Label / Publishing / Booking", scene: "Rap", city: "Marseille", image: null,
+    { id: "SC-002", name: "Candyboy", role: "Management / Label / Publishing / Booking", scene: "rap", city: "Marseille", image: null,
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
-    { id: "SC-003", name: "Cheswick", role: "Management / Label / Publishing / Booking", scene: "Beatmaker", city: "Paris", image: null,
+    { id: "SC-003", name: "Cheswick", role: "Management / Label / Publishing / Booking", scene: "beatmaker", city: "Paris", image: null,
       bio: "[TODO] Nom et bio à venir.", links: {} },
-    { id: "SC-004", name: "Mat", role: "Management / Label / Publishing / Booking", scene: "Beatmaker", city: "Paris", image: null,
+    { id: "SC-004", name: "Mat", role: "Management / Label / Publishing / Booking", scene: "beatmaker", city: "Paris", image: null,
       bio: "[TODO] Nom et bio à venir.", links: {} },
-    // EXEMPLE fictif (scène classique, pour montrer le filtre), à remplacer ou supprimer.
-    { id: "SC-005", name: "Tuomas Norvio", role: "Booking (Europe Centrale)", scene: "Electronique", city: "Helsinki", image: null,
+    // EXEMPLE fictif (scène électronique, pour montrer le filtre), à remplacer ou supprimer.
+    { id: "SC-005", name: "Tuomas Norvio", role: "Booking (Europe Centrale)", scene: "electronic", city: "Helsinki", image: null,
       bio: "Artiste d'exemple : remplacer par un vrai profil du roster.", links: { youtube: "#", spotify: "#" } },
   ],
 
