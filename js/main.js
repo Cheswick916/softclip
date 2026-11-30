@@ -157,8 +157,18 @@
   const roster = $("#roster");
   if (roster) {
     const LINK_LABELS = { soundcloud: "SoundCloud", spotify: "Spotify", youtube: "YouTube", instagram: "Instagram", bandcamp: "Bandcamp" };
-    const SCENES = { electronic: "Électronique", classical: "Classique" };
-    roster.innerHTML = D.artists.map((a, i) => `
+    // Libellés affichés pour chaque catégorie (la clé = la valeur "scene" dans data.js)
+    const SCENES = { rap: "Rap", beatmaker: "Beatmaker", electronic: "Électronique" };
+    roster.innerHTML = D.artists.map((a, i) => {
+      // Bouton de la fiche artiste :
+      //  - cta: "inquiry" (dans data.js) → bouton « Inquiry », formulaire sans message pré-rempli
+      //  - sinon → bouton « Booker », formulaire avec le message de booking pré-rempli
+      const isInquiry = a.cta === "inquiry";
+      const ctaHref = isInquiry
+        ? "contact.html?type=Booking"
+        : `contact.html?type=Booking&artist=${encodeURIComponent(a.name)}`;
+      const ctaLabel = isInquiry ? "Inquiry" : "Booker";
+      return `
       <li data-scene="${esc(a.scene)}" class="reveal">
         <button class="artist" aria-expanded="false" aria-controls="p-${i}" data-img="${a.image ? esc(a.image) : ""}">
           <span class="mono">[${esc(a.id)}]</span>
@@ -172,13 +182,14 @@
               <p>${esc(a.bio)}</p>
               <div class="artist__links">
                 ${Object.entries(a.links || {}).map(([k, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(LINK_LABELS[k] || k)} ↗</a>`).join("")}
-                <a class="btn btn--solid" href="contact.html?type=Booking&artist=${encodeURIComponent(a.name)}">Booker</a>
+                <a class="btn btn--solid" href="${ctaHref}">${ctaLabel}</a>
               </div>
             </div>
             ${a.image ? `<img class="artist__photo" src="${esc(a.image)}" alt="${esc(a.name)}" loading="lazy">` : `<div class="artist__photo artist__photo--ph mono">photo</div>`}
           </div>
         </div></div>
-      </li>`).join("");
+      </li>`;
+    }).join("");
 
     roster.addEventListener("click", (e) => {
       const b = e.target.closest(".artist");
