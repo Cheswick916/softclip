@@ -39,19 +39,21 @@ window.SOFTCLIP = {
      - id      : numéro de catalogue affiché [SC-001]
      - scene   : "rap", "beatmaker" ou "electronic" → sert au filtre
                  (doit correspondre aux boutons data-filter de artists.html)
+     - cta     : "inquiry" → bouton « Inquiry », formulaire sans message pré-rempli
+                 (absent → bouton « Booker » avec message de booking pré-rempli)
      - image   : chemin vers une photo (img/artists/...) ou null
      - links   : liens plateformes (soundcloud, spotify, instagram, etc.)
      Noms anonymisés pour la preview ([Artiste 1], [Artiste 2], [Artiste 3]).
      Rôle, ville, scène, bio, liens et photo restent à confirmer [TODO].
      ------------------------------------------------------------------------ */
   artists: [
-    { id: "SC-001", name: "Nappau", role: "Management / Label / Publishing / Booking", scene: "rap", city: "Marseille", image: null,
+    { id: "SC-001", name: "Nappau", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: null,
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
-    { id: "SC-002", name: "Candyboy", role: "Management / Label / Publishing / Booking", scene: "rap", city: "Marseille", image: null,
+    { id: "SC-002", name: "Candyboy", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: null,
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
-    { id: "SC-003", name: "Cheswick", role: "Management / Label / Publishing / Booking", scene: "beatmaker", city: "Paris", image: null,
+    { id: "SC-003", name: "Cheswick", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: null,
       bio: "[TODO] Nom et bio à venir.", links: {} },
-    { id: "SC-004", name: "Mat", role: "Management / Label / Publishing / Booking", scene: "beatmaker", city: "Paris", image: null,
+    { id: "SC-004", name: "Mat", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: null,
       bio: "[TODO] Nom et bio à venir.", links: {} },
     // EXEMPLE fictif (scène électronique, pour montrer le filtre), à remplacer ou supprimer.
     { id: "SC-005", name: "Tuomas Norvio", role: "Booking (Europe Centrale)", scene: "electronic", city: "Helsinki", image: null,
