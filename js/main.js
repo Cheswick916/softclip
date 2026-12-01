@@ -204,20 +204,7 @@
       const f = btn.dataset.filter;
       $$("li", roster).forEach((li) => (li.hidden = f !== "all" && li.dataset.scene !== f));
     }));
-
-    // aperçu photo qui suit le curseur (seulement si l'artiste a une image)
-    const prev = $("#cursorPreview");
-    if (prev && matchMedia("(hover: hover)").matches) {
-      let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
-      const tick = () => { x += (tx - x) * 0.18; y += (ty - y) * 0.18; prev.style.transform = `translate3d(${x + 24}px, ${y - 120}px, 0)`; raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(tick) : 0; };
-      roster.addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(tick); });
-      roster.addEventListener("pointerover", (e) => {
-        const b = e.target.closest(".artist");
-        const src = b && b.dataset.img;
-        if (src) { prev.style.backgroundImage = `url("${src}")`; prev.classList.add("on"); } else prev.classList.remove("on");
-      });
-      roster.addEventListener("pointerleave", () => prev.classList.remove("on"));
-    }
+    // (l'aperçu photo qui suivait le curseur a été retiré à la demande du client)
   }
 
   /* ---------- CONTACT ---------- */
