@@ -54,7 +54,7 @@ window.SOFTCLIP = {
      Rôle, ville, scène, bio, liens et photo restent à confirmer [TODO].
      ------------------------------------------------------------------------ */
   artists: [
-    { id: "SC-001", name: "Nappau", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: null,
+    { id: "SC-001", name: "Nappau", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: "img/nappau.png",
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.",
       bioEN: "[TODO] Two sentences about the artist's universe.",
       links: { soundcloud: "#", instagram: "#" } },
