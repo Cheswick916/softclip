@@ -46,7 +46,7 @@
 
       <!-- Toggle : bascule logo soft / rough -->
       <div class="obj obj--switch">
-        <button id="switch" class="switch obj__art" aria-pressed="false" aria-label="Basculer le logo soft / rough">
+        <button id="switch" class="switch obj__art" aria-pressed="false" aria-label="Basculer le logo soft / rough" data-i18n-aria="home.switch">
           <svg width="92" height="104" viewBox="0 0 100 112" aria-hidden="true">
             <rect x="14" y="58" width="72" height="48" rx="6" fill="#111" stroke="#fff" stroke-width="2"/>
             <text class="lbl-soft" x="22" y="98" font-family="JetBrains Mono, monospace" font-size="10">SOFT</text>
@@ -82,7 +82,7 @@
           <img class="reel reel--l" src="img/objects/reel-gauche.png" width="68" height="68" alt="">
           <img class="reel reel--r" src="img/objects/reel-droite.png" width="68" height="68" alt="">
         </span>
-        <span class="obj__tag">Artistes</span>
+        <span class="obj__tag" data-i18n="home.tag.artists">Artistes</span>
       </a>
 
       <!-- Pédale softclip → Booking (tiroir contact plus bas)
@@ -94,13 +94,13 @@
           <img class="pedal__knob" src="img/objects/pedal-knob.png" width="103" height="103" alt="">
           <span class="pedal__led"></span>
         </span>
-        <span class="obj__tag">Booking</span>
+        <span class="obj__tag" data-i18n="home.tag.booking">Booking</span>
       </a>
 
       <div class="hero__words mono">
         <div class="legal">
-          <a href="legal.html">Mentions légales</a>
-          <a href="legal.html#confidentialite">Confidentialité</a>
+          <a href="legal.html" data-i18n="home.legal">Mentions légales</a>
+          <a href="legal.html#confidentialite" data-i18n="home.privacy">Confidentialité</a>
         </div>
       </div>
     </section>
@@ -108,12 +108,10 @@
     <!-- ================= INTRO ================= -->
     <section class="section section--paper grain">
       <div class="section__head reveal">
-        <h2 class="h2">Notre<br>roster.</h2>
-        <!-- EN : "Our roster." / "Independent 360° music agency & publisher. Full artistic
-             support, from concept to release, promotion, and touring." -->
-        <p class="lead">Agence 360° et maison d'édition indépendante. Un accompagnement artistique sur mesure, de la création à la sortie, de la promotion à la scène.</p>
+        <h2 class="h2" data-i18n="home.roster.title">Notre<br>roster.</h2>
+        <p class="lead" data-i18n="home.roster.lead">Agence 360° et maison d'édition indépendante. Un accompagnement artistique sur mesure, de la création à la sortie, de la promotion à la scène.</p>
       </div>
-      <a class="btn reveal" href="artists.html">Voir le roster →</a>
+      <a class="btn reveal" href="artists.html" data-i18n="home.roster.btn">Voir le roster →</a>
     </section>
 
     <!-- ================= CONTACT (tiroir) =================
@@ -122,17 +120,17 @@
          et sera remplacé plus tard par un tiroir "Publishing" (voir CONTEXT.md). -->
     <section class="section section--ink" id="contact">
       <div class="section__head reveal">
-        <h2 class="h2">Contact</h2>
+        <h2 class="h2" data-i18n="contact.title">Contact</h2>
         <span class="mono">Booking · management · label · publishing</span>
       </div>
       <div class="contact-grid reveal">
         <ul class="mail-list" id="mails"></ul>
         <form class="form" id="contactForm" novalidate>
-          <fieldset class="chips" id="types"><legend class="sr-only">Type de demande</legend></fieldset>
-          <label><span class="mono">Nom</span><input name="name" autocomplete="name" required></label>
-          <label><span class="mono">Email</span><input name="email" type="email" autocomplete="email" required></label>
-          <label><span class="mono">Message</span><textarea name="message" required></textarea></label>
-          <div><button class="btn btn--solid" type="submit">Envoyer →</button></div>
+          <fieldset class="chips" id="types"><legend class="sr-only" data-i18n="form.type">Type de demande</legend></fieldset>
+          <label><span class="mono" data-i18n="form.name">Nom</span><input name="name" autocomplete="name" required></label>
+          <label><span class="mono" data-i18n="form.email">Email</span><input name="email" type="email" autocomplete="email" required></label>
+          <label><span class="mono" data-i18n="form.message">Message</span><textarea name="message" required></textarea></label>
+          <div><button class="btn btn--solid" type="submit" data-i18n="form.send">Envoyer →</button></div>
         </form>
       </div>
     </section>
