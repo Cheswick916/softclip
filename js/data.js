@@ -4,6 +4,10 @@
    C'est le SEUL fichier à modifier pour changer les textes, artistes, dates
    et contacts. Les pages HTML lisent ces données au chargement.
 
+   Le site est bilingue (FR / EN) :
+   - les textes fixes des pages sont dans `ui` (tout en bas), en deux langues ;
+   - pour un artiste, ajouter `bioEN` (bio en anglais) à côté de `bio`.
+
    Tout ce qui est marqué [TODO] ou "placeholder" est du contenu provisoire
    à remplacer par le vrai (voir CONTEXT.md pour la liste complète).
    ========================================================================== */
@@ -30,6 +34,8 @@ window.SOFTCLIP = {
     // { label: "Instagram", url: "https://instagram.com/..." }
     socials: [],
     // Types de demande proposés dans le formulaire de contact.
+    // ATTENTION : ces valeurs (en français) sont celles qui t'arrivent par email,
+    // elles ne changent pas avec la langue. Seul le libellé affiché est traduit (voir `ui`).
     requestTypes: ["Booking", "Management", "Label", "Publishing", "Presse", "Démo / candidature"],
   },
 
@@ -42,22 +48,33 @@ window.SOFTCLIP = {
      - cta     : "inquiry" → bouton « Inquiry », formulaire sans message pré-rempli
                  (absent → bouton « Booker » avec message de booking pré-rempli)
      - image   : chemin vers une photo (img/artists/...) ou null
+     - bio     : bio en français ; bioEN : bio en anglais
      - links   : liens plateformes (soundcloud, spotify, instagram, etc.)
      Noms anonymisés pour la preview ([Artiste 1], [Artiste 2], [Artiste 3]).
      Rôle, ville, scène, bio, liens et photo restent à confirmer [TODO].
      ------------------------------------------------------------------------ */
   artists: [
     { id: "SC-001", name: "Nappau", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: null,
-      bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
+      bio: "[TODO] Deux phrases sur l'univers de l'artiste.",
+      bioEN: "[TODO] Two sentences about the artist's universe.",
+      links: { soundcloud: "#", instagram: "#" } },
     { id: "SC-002", name: "Candyboy", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: null,
-      bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
+      bio: "[TODO] Deux phrases sur l'univers de l'artiste.",
+      bioEN: "[TODO] Two sentences about the artist's universe.",
+      links: { soundcloud: "#", instagram: "#" } },
     { id: "SC-003", name: "Charlie Cheswick", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: null,
-      bio: "[TODO] Nom et bio à venir.", links: {} },
+      bio: "[TODO] Nom et bio à venir.",
+      bioEN: "[TODO] Name and bio coming soon.",
+      links: {} },
     { id: "SC-004", name: "JACQUES20TRA", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: "img/IMG_0368.jpg",
-      bio: "Après plusieurs années à produire et jouer sur la scène électronique, JACQUES20TRA applique ce qu'il a appris sur l'espace et la dynamique des morceaux à des œuvres basées sur le digging et le sampling. Son travail alterne entre boom-bap et drumless, en gardant la boucle au centre de ses productions.", links: {} },
+      bio: "Après plusieurs années à produire et jouer sur la scène électronique, JACQUES20TRA applique ce qu'il a appris sur l'espace et la dynamique des morceaux à des œuvres basées sur le digging et le sampling. Son travail alterne entre boom-bap et drumless, en gardant la boucle au centre de ses productions.",
+      bioEN: "After several years of producing and performing on the electronic scene, JACQUES20TRA applies what he has learned about the space and dynamics of tracks to works based on digging and sampling. His work alternates between boom-bap and drumless, keeping the loop at the center of his productions.",
+      links: {} },
     // EXEMPLE fictif (scène électronique, pour montrer le filtre), à remplacer ou supprimer.
     { id: "SC-005", name: "Tuomas Norvio", role: "Booking (Europe Centrale)", scene: "electronic", city: "Helsinki", image: null,
-      bio: "Artiste d'exemple : remplacer par un vrai profil du roster.", links: { youtube: "#", spotify: "#" } },
+      bio: "Artiste d'exemple : remplacer par un vrai profil du roster.",
+      bioEN: "Example artist: replace with a real roster profile.",
+      links: { youtube: "#", spotify: "#" } },
   ],
 
   /* ------------------------------------------------------------------------
@@ -74,4 +91,143 @@ window.SOFTCLIP = {
     { date: "2026-12-05", artist: "SC-002", venue: "[Exemple] Festival", city: "Lyon", country: "FR", tickets: null },
     { date: "2026-12-12", artist: "SC-003", venue: "[Exemple] Club", city: "Berlin", country: "DE", tickets: "#" },
   ],
+
+  /* ------------------------------------------------------------------------
+     TEXTES FIXES DU SITE, EN FRANÇAIS (fr) ET EN ANGLAIS (en)
+     La clé (à gauche) est la même dans les deux langues : ne pas la changer.
+     Seul le texte (à droite) se modifie. Les <br> sont des retours à la ligne.
+     La langue est choisie d'après le navigateur du visiteur (français → fr,
+     sinon → en) ; le bouton FR / EN en haut à droite permet de la changer.
+     ------------------------------------------------------------------------ */
+  ui: {
+    fr: {
+      "nav.label": "Navigation principale",
+      "nav.home": "Accueil",
+      "nav.artists": "Artistes",
+      "nav.contact": "Contact",
+      "footer.legal": "Mentions légales",
+
+      "title.home": "softclip | Agence 360° : management, label, publishing",
+      "desc.home": "Agence 360° et maison d'édition indépendante. Un accompagnement artistique sur mesure, de la création à la sortie, de la promotion à la scène.",
+      "title.artists": "Artistes | softclip",
+      "desc.artists": "Le roster Softclip Management : rap, beatmaking et électronique.",
+      "title.contact": "Contact | softclip",
+      "desc.contact": "Booking, management, presse : contacter Softclip Management.",
+      "title.legal": "Mentions légales | softclip",
+
+      "home.switch": "Basculer le logo soft / rough",
+      "home.tag.artists": "Artistes",
+      "home.tag.booking": "Booking",
+      "home.legal": "Mentions légales",
+      "home.privacy": "Confidentialité",
+      "home.roster.title": "Notre<br>roster.",
+      "home.roster.lead": "Agence 360° et maison d'édition indépendante. Un accompagnement artistique sur mesure, de la création à la sortie, de la promotion à la scène.",
+      "home.roster.btn": "Voir le roster →",
+
+      "artists.title": "Artistes",
+      "artists.filters": "Filtrer par catégorie",
+      "artists.cta.text": "Vous êtes artiste et notre approche vous parle&nbsp;?",
+      "artists.cta.btn": "Envoyer une démo →",
+      "scene.all": "Tous",
+      "scene.rap": "Rap",
+      "scene.beatmaker": "Beatmaker",
+      "scene.electronic": "Électronique",
+      "artist.book": "Booker",
+      "artist.inquiry": "Inquiry",
+
+      "contact.title": "Contact",
+      "contact.lead": "Booking, management, label, publishing ou démo : écrivez-nous.",
+      "form.type": "Type de demande",
+      "form.name": "Nom",
+      "form.email": "Email",
+      "form.message": "Message",
+      "form.send": "Envoyer →",
+      "form.sending": "Envoi…",
+      "form.ok": "Message envoyé. On revient vers vous très vite.",
+      "form.fail": "L'envoi a échoué.",
+      "form.offline": "Connexion impossible.",
+      "form.orwrite": "Vous pouvez aussi écrire à",
+      "form.draft": "Bonjour,\n\nDemande de booking pour {artist}.\n\nDate : \nLieu : \nBudget : \n",
+      "type.Booking": "Booking",
+      "type.Management": "Management",
+      "type.Label": "Label",
+      "type.Publishing": "Publishing",
+      "type.Presse": "Presse",
+      "type.Démo / candidature": "Démo / candidature",
+
+      "legal.title": "Mentions<br>légales",
+      "legal.h.editor": "Éditeur",
+      "legal.p.editor": "Softclip Music, 67 Avenue du Maréchal de Lattre de Tassigny 91600 Savigny-sur-Orge.<br>SIRET : 132 405 010. Directeur de la publication : Antoine Moins.<br>Contact : <a href=\"mailto:antoine@softclipmusic.com\">antoine@softclipmusic.com</a>",
+      "legal.h.host": "Hébergement",
+      "legal.h.ip": "Propriété intellectuelle",
+      "legal.p.ip": "Les logos, textes et visuels de softclip sont la propriété de Softclip Music. Les photos et musiques des artistes restent la propriété de leurs auteurs.",
+      "legal.h.privacy": "Confidentialité",
+      "legal.p.privacy": "Ce site n'utilise ni cookie publicitaire ni outil de suivi. Les informations saisies dans le formulaire de contact (nom, email, message) servent uniquement à vous répondre : elles nous sont transmises par email via le service d'envoi Resend et ne sont pas stockées sur le site. Les polices sont chargées depuis Google Fonts.",
+    },
+
+    en: {
+      "nav.label": "Main navigation",
+      "nav.home": "Home",
+      "nav.artists": "Artists",
+      "nav.contact": "Contact",
+      "footer.legal": "Legal notice",
+
+      "title.home": "softclip | 360° agency: management, label, publishing",
+      "desc.home": "Independent 360° music agency & publisher. Full artistic support, from concept to release, promotion, and touring.",
+      "title.artists": "Artists | softclip",
+      "desc.artists": "The Softclip Management roster: rap, beatmaking and electronic.",
+      "title.contact": "Contact | softclip",
+      "desc.contact": "Booking, management, press: contact Softclip Management.",
+      "title.legal": "Legal notice | softclip",
+
+      "home.switch": "Switch the logo soft / rough",
+      "home.tag.artists": "Artists",
+      "home.tag.booking": "Booking",
+      "home.legal": "Legal notice",
+      "home.privacy": "Privacy",
+      "home.roster.title": "Our<br>roster.",
+      "home.roster.lead": "Independent 360° music agency & publisher. Full artistic support, from concept to release, promotion, and touring.",
+      "home.roster.btn": "See the roster →",
+
+      "artists.title": "Artists",
+      "artists.filters": "Filter by category",
+      "artists.cta.text": "Are you an artist and does our approach resonate with you?",
+      "artists.cta.btn": "Send a demo →",
+      "scene.all": "All",
+      "scene.rap": "Rap",
+      "scene.beatmaker": "Beatmaker",
+      "scene.electronic": "Electronic",
+      "artist.book": "Book",
+      "artist.inquiry": "Inquiry",
+
+      "contact.title": "Contact",
+      "contact.lead": "Booking, management, label, publishing or demo: write to us.",
+      "form.type": "Request type",
+      "form.name": "Name",
+      "form.email": "Email",
+      "form.message": "Message",
+      "form.send": "Send →",
+      "form.sending": "Sending…",
+      "form.ok": "Message sent. We'll get back to you very soon.",
+      "form.fail": "Sending failed.",
+      "form.offline": "Connection failed.",
+      "form.orwrite": "You can also write to",
+      "form.draft": "Hello,\n\nBooking request for {artist}.\n\nDate: \nVenue: \nBudget: \n",
+      "type.Booking": "Booking",
+      "type.Management": "Management",
+      "type.Label": "Label",
+      "type.Publishing": "Publishing",
+      "type.Presse": "Press",
+      "type.Démo / candidature": "Demo / application",
+
+      "legal.title": "Legal<br>notice",
+      "legal.h.editor": "Publisher",
+      "legal.p.editor": "Softclip Music, 67 Avenue du Maréchal de Lattre de Tassigny 91600 Savigny-sur-Orge.<br>SIRET: 132 405 010. Publication director: Antoine Moins.<br>Contact: <a href=\"mailto:antoine@softclipmusic.com\">antoine@softclipmusic.com</a>",
+      "legal.h.host": "Hosting",
+      "legal.h.ip": "Intellectual property",
+      "legal.p.ip": "The logos, texts and visuals of softclip are the property of Softclip Music. The artists' photos and music remain the property of their authors.",
+      "legal.h.privacy": "Privacy",
+      "legal.p.privacy": "This site uses no advertising cookies or tracking tools. The information entered in the contact form (name, email, message) is used only to reply to you: it is sent to us by email through the Resend sending service and is not stored on the site. Fonts are loaded from Google Fonts.",
+    },
+  },
 };
