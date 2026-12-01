@@ -51,7 +51,7 @@ window.SOFTCLIP = {
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
     { id: "SC-002", name: "Candyboy", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: null,
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
-    { id: "SC-003", name: "Charlie "Cheswick"", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: null,
+    { id: "SC-003", name: "Charlie Cheswick", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: null,
       bio: "[TODO] Nom et bio à venir.", links: {} },
     { id: "SC-004", name: "JAQUES20TRA", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: img/IMG_0368.jpg,
       bio: "Après plusieurs années à produire et jouer sur la scène électronique, JACQUES20TRA applique ce qu'il a appris sur l'espace et la dynamique des morceaux à des œuvres basées sur le digging et le sampling. Son travail alterne entre boom-bap et drumless, en gardant la boucle au centre de ses productions.", links: {} },
