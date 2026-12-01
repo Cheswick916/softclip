@@ -18,20 +18,20 @@
 
   <main class="section section--paper page-top grain">
     <div class="section__head">
-      <h1 class="h1">Contact</h1>
-      <p class="lead">Booking, management, label, publishing ou démo : écrivez-nous.</p>
+      <h1 class="h1" data-i18n="contact.title">Contact</h1>
+      <p class="lead" data-i18n="contact.lead">Booking, management, label, publishing ou démo : écrivez-nous.</p>
     </div>
 
     <div class="contact-grid">
       <ul class="mail-list" id="mails"></ul>
 
-      <!-- Sans backend : ouvre le client mail pré-rempli (voir CONTEXT.md) -->
+      <!-- Envoi via /api/contact (Vercel → Resend), voir main.js -->
       <form class="form" id="contactForm" novalidate>
-        <fieldset class="chips" id="types"><legend class="sr-only">Type de demande</legend></fieldset>
-        <label><span class="mono">Nom</span><input name="name" autocomplete="name" required></label>
-        <label><span class="mono">Email</span><input name="email" type="email" autocomplete="email" required></label>
-        <label><span class="mono">Message</span><textarea name="message" required></textarea></label>
-        <div><button class="btn btn--solid" type="submit">Envoyer →</button></div>
+        <fieldset class="chips" id="types"><legend class="sr-only" data-i18n="form.type">Type de demande</legend></fieldset>
+        <label><span class="mono" data-i18n="form.name">Nom</span><input name="name" autocomplete="name" required></label>
+        <label><span class="mono" data-i18n="form.email">Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span class="mono" data-i18n="form.message">Message</span><textarea name="message" required></textarea></label>
+        <div><button class="btn btn--solid" type="submit" data-i18n="form.send">Envoyer →</button></div>
       </form>
     </div>
   </main>
