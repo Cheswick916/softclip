@@ -381,3 +381,18 @@ li.open .artist__panel { grid-template-rows: 1fr; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- SÉLECTEUR DE LANGUE (haut droite) ---------- */
+.lang {
+  position: fixed; top: 14px; right: var(--gutter); z-index: 51; display: flex; gap: 4px; padding: 5px;
+  background: rgba(14,14,14,.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius);
+}
+.lang button {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+  color: #fff; background: transparent; padding: 8px 12px; border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,.28); cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+}
+.lang button:hover { border-color: var(--clip); color: var(--clip); }
+.lang button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+@media (max-width: 640px) { .lang { top: 58px; } .lang button { padding: 6px 10px; font-size: 10px; } }
