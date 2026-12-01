@@ -21,20 +21,20 @@
        Contenu dans js/data.js → artists. -->
   <main class="section section--paper page-top grain">
     <div class="section__head">
-      <h1 class="h1">Artistes</h1>
-      <div class="filters" role="group" aria-label="Filtrer par catégorie">
-        <button class="btn" data-filter="all" aria-pressed="true">Tous</button>
-        <button class="btn" data-filter="rap" aria-pressed="false">Rap</button>
-        <button class="btn" data-filter="beatmaker" aria-pressed="false">Beatmaker</button>
-        <button class="btn" data-filter="electronic" aria-pressed="false">Électronique</button>
+      <h1 class="h1" data-i18n="artists.title">Artistes</h1>
+      <div class="filters" role="group" aria-label="Filtrer par catégorie" data-i18n-aria="artists.filters">
+        <button class="btn" data-filter="all" aria-pressed="true" data-i18n="scene.all">Tous</button>
+        <button class="btn" data-filter="rap" aria-pressed="false" data-i18n="scene.rap">Rap</button>
+        <button class="btn" data-filter="beatmaker" aria-pressed="false" data-i18n="scene.beatmaker">Beatmaker</button>
+        <button class="btn" data-filter="electronic" aria-pressed="false" data-i18n="scene.electronic">Électronique</button>
       </div>
     </div>
     <ul class="roster" id="roster"></ul>
 
     <!-- Équivalent du formulaire "démo" Polyamor -->
     <div class="section__head reveal" style="margin-top: 96px">
-      <p class="lead lead--wide">Vous êtes artiste et notre approche vous parle&nbsp;?</p>
-      <a class="btn btn--solid" href="contact.html?type=D%C3%A9mo%20%2F%20candidature">Envoyer une démo →</a>
+      <p class="lead lead--wide" data-i18n="artists.cta.text">Vous êtes artiste et notre approche vous parle&nbsp;?</p>
+      <a class="btn btn--solid" href="contact.html?type=D%C3%A9mo%20%2F%20candidature" data-i18n="artists.cta.btn">Envoyer une démo →</a>
     </div>
   </main>
 
