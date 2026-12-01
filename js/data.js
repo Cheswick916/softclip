@@ -51,9 +51,9 @@ window.SOFTCLIP = {
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
     { id: "SC-002", name: "Candyboy", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: null,
       bio: "[TODO] Deux phrases sur l'univers de l'artiste.", links: { soundcloud: "#", instagram: "#" } },
-    { id: "SC-003", name: "Cheswick", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: null,
+    { id: "SC-003", name: "Charlie "Cheswick"", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: null,
       bio: "[TODO] Nom et bio à venir.", links: {} },
-    { id: "SC-004", name: "Mat", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: null,
+    { id: "SC-004", name: "JAQUES20TRA", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: null,
       bio: "[TODO] Nom et bio à venir.", links: {} },
     // EXEMPLE fictif (scène électronique, pour montrer le filtre), à remplacer ou supprimer.
     { id: "SC-005", name: "Tuomas Norvio", role: "Booking (Europe Centrale)", scene: "electronic", city: "Helsinki", image: null,
