@@ -70,11 +70,6 @@ window.SOFTCLIP = {
       bio: "Après plusieurs années à produire et jouer sur la scène électronique, JACQUES20TRA applique ce qu'il a appris sur l'espace et la dynamique des morceaux à des œuvres basées sur le digging et le sampling. Son travail alterne entre boom-bap et drumless, en gardant la boucle au centre de ses productions.",
       bioEN: "After several years of producing and performing on the electronic scene, JACQUES20TRA applies what he has learned about the space and dynamics of tracks to works based on digging and sampling. His work alternates between boom-bap and drumless, keeping the loop at the center of his productions.",
       links: {} },
-    // EXEMPLE fictif (scène électronique, pour montrer le filtre), à remplacer ou supprimer.
-    { id: "SC-005", name: "Tuomas Norvio", role: "Booking (Europe Centrale)", scene: "electronic", city: "Helsinki", image: null,
-      bio: "Artiste d'exemple : remplacer par un vrai profil du roster.",
-      bioEN: "Example artist: replace with a real roster profile.",
-      links: { youtube: "#", spotify: "#" } },
   ],
 
   /* ------------------------------------------------------------------------
@@ -110,7 +105,7 @@ window.SOFTCLIP = {
       "title.home": "softclip | Agence 360° : management, label, publishing",
       "desc.home": "Agence 360° et maison d'édition indépendante. Un accompagnement artistique sur mesure, de la création à la sortie, de la promotion à la scène.",
       "title.artists": "Artistes | softclip",
-      "desc.artists": "Le roster Softclip Management : rap, beatmaking et électronique.",
+      "desc.artists": "Le roster Softclip Management : rap et beatmaking.",
       "title.contact": "Contact | softclip",
       "desc.contact": "Booking, management, presse : contacter Softclip Management.",
       "title.legal": "Mentions légales | softclip",
@@ -175,7 +170,7 @@ window.SOFTCLIP = {
       "title.home": "softclip | 360° agency: management, label, publishing",
       "desc.home": "Independent 360° music agency & publisher. Full artistic support, from concept to release, promotion, and touring.",
       "title.artists": "Artists | softclip",
-      "desc.artists": "The Softclip Management roster: rap, beatmaking and electronic.",
+      "desc.artists": "The Softclip Management roster: rap and beatmaking.",
       "title.contact": "Contact | softclip",
       "desc.contact": "Booking, management, press: contact Softclip Management.",
       "title.legal": "Legal notice | softclip",
