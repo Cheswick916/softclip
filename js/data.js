@@ -47,28 +47,26 @@ window.SOFTCLIP = {
                  (doit correspondre aux boutons data-filter de artists.html)
      - cta     : "inquiry" → bouton « Inquiry », formulaire sans message pré-rempli
                  (absent → bouton « Booker » avec message de booking pré-rempli)
-     - image   : chemin vers une photo (img/artists/...) ou null
+     - image   : chemin vers une photo (img/...) ou null
      - bio     : bio en français ; bioEN : bio en anglais
      - links   : liens plateformes (soundcloud, spotify, instagram, etc.)
-     Noms anonymisés pour la preview ([Artiste 1], [Artiste 2], [Artiste 3]).
-     Rôle, ville, scène, bio, liens et photo restent à confirmer [TODO].
      ------------------------------------------------------------------------ */
   artists: [
     { id: "SC-001", name: "Nappau", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: "img/nappau.png",
-      bio: "[TODO] Deux phrases sur l'univers de l'artiste.",
-      bioEN: "[TODO] Two sentences about the artist's universe.",
-      links: { soundcloud: "#", instagram: "#" } },
-    { id: "SC-002", name: "Candyboy", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: null,
-      bio: "[TODO] Deux phrases sur l'univers de l'artiste.",
-      bioEN: "[TODO] Two sentences about the artist's universe.",
-      links: { soundcloud: "#", instagram: "#" } },
-    { id: "SC-003", name: "Charlie Cheswick", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: null,
+      bio: "Originaire de Marseille et membre fondateur du collectif 24R, Nappau s'est fait remarquer avec son premier projet « Voix Cassette France », symbole de l'exploration et de l'avant-garde de la nouvelle vague du rap français. Avec le 24R, il annonce « Vive La Commune » pour le 24 décembre et s'est récemment associé au beatmaker Cheswick, avec qui il prépare un EP commun.",
+      bioEN: "Originally from Marseille and a founding member of the 24R collective, Nappau made his mark with his debut project \"Voix Cassette France\", a symbol of the exploration and avant-garde spirit of the new wave of French rap. With 24R, he is announcing \"Vive La Commune\" for December 24 and has recently teamed up with beatmaker Cheswick, with whom he is preparing a joint EP.",
+      links: { soundcloud: "https://soundcloud.com/nappau", instagram: "https://www.instagram.com/nappau24/" } },
+    { id: "SC-002", name: "Candyboy", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: "img/candyboy.png",
+      bio: "Originaire de Marseille et membre fondateur du collectif 24R, Candyboy s'est illustré sur le projet « Voix Cassette France » du collectif. Il est également annoncé sur « Vive La Commune » et prépare, pour 2027, un EP en collaboration avec le beatmaker Cheswick.",
+      bioEN: "Originally from Marseille and a founding member of the 24R collective, Candyboy stood out on the collective's project \"Voix Cassette France\". He is also announced on \"Vive La Commune\" and is preparing an EP in collaboration with beatmaker Cheswick, due in 2027.",
+      links: { soundcloud: "https://soundcloud.com/user-951846866", instagram: "https://www.instagram.com/candyboy24r/" } },
+    { id: "SC-003", name: "Cheswick", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: null,
       bio: "[TODO] Nom et bio à venir.",
       bioEN: "[TODO] Name and bio coming soon.",
       links: {} },
     { id: "SC-004", name: "JACQUES20TRA", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: "img/IMG_0368.jpg",
-      bio: "Après plusieurs années à produire et jouer sur la scène électronique, JACQUES20TRA applique ce qu'il a appris sur l'espace et la dynamique des morceaux à des œuvres basées sur le digging et le sampling. Son travail alterne entre boom-bap et drumless, en gardant la boucle au centre de ses productions.",
-      bioEN: "After several years of producing and performing on the electronic scene, JACQUES20TRA applies what he has learned about the space and dynamics of tracks to works based on digging and sampling. His work alternates between boom-bap and drumless, keeping the loop at the center of his productions.",
+      bio: "Après plusieurs années à produire et à se produire sur la scène électronique, JACQUES20TRA applique ce qu'il a appris sur l'espace et la dynamique des morceaux à un travail fondé sur le digging et le sampling. Il alterne entre boom-bap et drumless, en gardant la boucle au cœur de ses productions.",
+      bioEN: "After several years of producing and performing on the electronic scene, JACQUES20TRA applies what he has learned about the space and dynamics of tracks to work built on digging and sampling. He alternates between boom-bap and drumless, keeping the loop at the heart of his productions.",
       links: {} },
   ],
 
