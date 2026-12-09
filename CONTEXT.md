@@ -9,7 +9,7 @@ Ce document garde le contexte du projet pour continuer à l'adapter. À lire ava
 - **Public** : assez technique pour la scène new wave / électronique, assez sobre pour démarcher des partenaires en musique classique.
 - **Références visuelles** : texture tissu (adult crew), lettres très serrées mais lisibles, toggle switch, module clipper analogique, petit personnage (tête = fader vu de face, à faire), ligne rose pointillée de la courbe de clipping.
 - **Site** : une DA « à la Polyamor », avec les pages home, artists et contacts. Autre référence : hiddengemslibrary.com.
-- **Domaine** : softclip.com (choisi le 2026-11-06 à la place de softclip.net, qui figure dans le moodboard). **Email** (retour client) : Management → antoine@softclipmusic.com. ⚠️ Le domaine de l'email (softclipmusic.com) n'est pas le même que celui du site (softclip.com) : à confirmer.
+- **Domaine** : softclipmusic.com (confirmé le 2026-12-09 ; softclip.com est un domaine parqué qui n'appartient pas au client). DNS chez OVH. **Email** (retour client) : Management → antoine@softclipmusic.com.
 
 ## Retour client n°1 (`NOTE _ SOFTCLIP MUSIC - WEBSITE.pdf`, 2026-11-06)
 
@@ -110,7 +110,7 @@ Pour voir le site, ouvre `index.html` dans un navigateur. Il n'y a pas de serveu
 - ~~Formulaire avec backend~~ : fait le 2026-11-09, voir « Formulaire de contact » ci-dessous.
 - **Version anglaise** : dupliquer `data.js` en `data.en.js`.
 - **Shop / merch** si besoin.
-- **Hébergement** : Netlify, Vercel ou GitHub Pages fonctionnent tels quels (site statique), avec le domaine softclip.com.
+- **Hébergement** : Netlify, Vercel ou GitHub Pages fonctionnent tels quels (site statique), avec le domaine softclipmusic.com (en ligne sur Vercel).
 - **SEO** : le contenu est injecté en JS. Si le référencement devient important, générer le HTML statique.
 
 ## Formulaire de contact (envoi depuis le site, 2026-11-09)
@@ -174,6 +174,11 @@ Le dossier est **autonome**. Les liens vers softclip passent par `data-main` : a
 2. Sous-domaine (compte Vercel d'Antoine) : Add New → Project → **même dépôt** → *Root Directory* `maisondieu`, Framework « Other », sans build.
 3. Dans ce projet → Settings → Domains → `maisondieu.softclipmusic.com`. Créer chez le registrar du domaine l'enregistrement DNS que Vercel affiche (en général `CNAME maisondieu → cname.vercel-dns.com`).
 4. Domaine actif → `labelUrl: "https://maisondieu.softclipmusic.com"` dans `js/data.js` (site principal), puis pousser.
+
+**Déploiement bloqué.** Le projet Vercel est dans l'équipe d'Antoine (softclip-music). Un commit dont l'auteur GitHub n'est pas membre de l'équipe (ex. Suprkco) arrive en « Deployment was blocked » et le site ne bouge pas. Solutions :
+- durable : ajouter l'auteur à l'équipe Vercel (Settings → Members ; plan Pro, siège payant) ;
+- au cas par cas : Antoine ouvre le déploiement bloqué dans Vercel → Deployments et l'autorise / le relance (Redeploy sur le dernier commit de `main`).
+Vérifier l'état d'un commit : `gh api repos/Cheswick916/softclip/commits/<sha>/status`.
 
 **Tester en local.** Il faut un serveur http (en `file://`, la vidéo ne peut pas passer dans WebGL : écrans en neige). Captures faites avec Edge headless piloté en DevTools Protocol et un serveur PowerShell (HttpListener) ; la 3D y tourne en rendu logiciel, lentement.
 

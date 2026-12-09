@@ -17,7 +17,7 @@ window.SOFTCLIP = {
     name: "softclip",
     // Agence 360° : management / label / publishing (retour client 2026-11-06).
     fullName: "Softclip Music",
-    domain: "softclip.com", // [TODO] à confirmer : l'email est en @softclipmusic.com
+    domain: "softclipmusic.com",
     // Phrase courte (balise description / partages réseaux).
     tagline: "Agence 360° et maison d'édition indépendante. Un accompagnement artistique sur mesure, de la création à la sortie, de la promotion à la scène.",
     taglineEN: "Independent 360° music agency & publisher. Full artistic support, from concept to release, promotion, and touring.",
