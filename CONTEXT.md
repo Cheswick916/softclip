@@ -130,3 +130,55 @@ Retour client : le message doit partir **du site**, sans ouvrir l'app mail.
 5. Plus tard : vérifier le domaine softclipmusic.com dans Resend (enregistrements DNS), puis ajouter `CONTACT_FROM` = `softclip <contact@softclipmusic.com>`.
 - La liste des types de demande existe en double, dans `js/data.js` (`requestTypes`) et dans `api/contact.js` (`TYPES`). Un type absent côté serveur arrive simplement en « Contact ».
 - Pas de limite de débit pour l'instant. Si du spam passe malgré le pot de miel, ajouter Cloudflare Turnstile ou un rate limit.
+
+## Label Maison Dieu (refonte du 2026-12-09)
+
+Page du label de Candyboy et Nappau, dans le dossier `maisondieu/`, à servir sur **maisondieu.softclip.com**. Sources : `assets/maison dieu/` (note d'intention PDF ; **`Maison dieu - emblem.svg` = le bon logo**, une ronde de danseurs médiévaux dans un anneau grunge, avec une silhouette à cornes à part). `Maison dieu.svg` (cartes de tarot) n'est plus utilisé : le thème tarot est abandonné.
+
+**Le parti pris.** Réplique de l'expérience de fojcikdominik.com, avec notre propre code : écran cathodique, défilement « virtuel », mur-grille en fisheye où le logo apparaît en mosaïque de cases, puis salle blanche avec des écrans CRT, liste « OUR WORK » à gauche, fiche ouverte INFO / ROLE / LINKS avec vignettes.
+
+**Le parcours** (repère `MD.state.p`, piloté par la molette, le doigt ou le clavier, avec aimant) :
+| p | Ce qu'on voit |
+|---|---|
+| 0 | Écran noir et parasites, « MAISON DIEU » à gauche, présentation à droite |
+| 0 → 1 | Le mur-grille s'allume ; l'emblème se construit case par case, le clip Gulliver Mode en filigrane |
+| 1 → 1,8 | Plongée dans le mur, puis « changement de chaîne » (bande blanche) |
+| 2 … 1+n | Salle blanche : un moniteur CRT par catégorie (clip, emblème ou neige). Clic sur l'écran ou sur la liste pour ouvrir |
+| 2+n | Fin : vue d'ensemble des écrans, « Let's talk » → formulaire softclip |
+
+**Fichiers**
+```
+maisondieu/index.html          Page du label (une seule page)
+maisondieu/js/data.js          ← TOUT LE CONTENU (textes, catégories, items, texte Vision, vidéo)
+maisondieu/js/emblem.js        Tracés de l'emblème (générés depuis le SVG, ne pas éditer)
+maisondieu/js/md.js            Interface : chargement, menu, défilement, liste, fiche ouverte
+maisondieu/js/scene.js         3D (three.js 0.170.0 depuis jsDelivr) : mur, salle, manège, passe VHS
+maisondieu/css/md.css          Styles
+maisondieu/video/gulliver-mode.mp4   Boucle de 40 s (5 extraits de 8 s), 640×480, 4,8 Mo, « faststart »
+maisondieu/img/                Favicon (emblème), photos des artistes (720 px)
+```
+Le dossier est **autonome**. Les liens vers softclip passent par `data-main` : absolus sur `maisondieu.*`, relatifs (`../`) ailleurs.
+
+**La vidéo.** L'original (21 Mo, 3 min) a été sorti du dépôt : `Documents/MAISON DIEU/GULLIVER MODE - NAPPAU.mp4`. La boucle web a été montée avec Blender (séquenceur, en ligne de commande) puis passée en « faststart » (index `moov` placé avant les données, sinon certains navigateurs ne la lisent pas sans requêtes partielles). Pour changer de vidéo : mp4 H.264, muet, < 6 Mo, puis `video` dans `data.js`.
+
+**Ajouter du contenu** (`maisondieu/js/data.js`) : un item dans `release.items` (`title`, `subtitle`, `image`, `text`, `role`, `links`) et l'écran Release s'ouvre sur sa fiche au lieu de « Coming soon ». Idem pour `merchandising`. `screen` choisit ce que montre le moniteur : `video`, `emblem` ou `static`.
+
+**La télé.** Clic sur un écran (ou sur la liste, ou le menu) : la caméra se met face à la vitre et le contenu de la catégorie défile **dans** la télé (molette, doigt, flèches). La 3D cale le bloc HTML `.tv__screen` sur la vitre à chaque image (`MD.placeScreen`). Échap, « ◄ Back » ou un clic hors de l'écran pour ressortir.
+
+**Textes vivants.** Les petits textes (`data-scr`) se brouillent puis se posent de gauche à droite : à l'apparition, au survol, et de temps en temps au hasard (flicker). Les grands titres restent fixes.
+
+**Version sans 3D.** Sans WebGL 2, ou si jsDelivr ne répond pas en 15 s : même interface, sur fond d'emblème. `prefers-reduced-motion` coupe les effets.
+
+**Mise en ligne**
+1. Valider en local, puis « pousse » : commit + push sur `main`. Vercel redéploie softclip.com, et la page est en ligne sur `softclip.com/maisondieu/`.
+2. Sous-domaine (compte Vercel d'Antoine) : Add New → Project → **même dépôt** → *Root Directory* `maisondieu`, Framework « Other », sans build.
+3. Dans ce projet → Settings → Domains → `maisondieu.softclip.com`. Créer chez le registrar du domaine l'enregistrement DNS que Vercel affiche (en général `CNAME maisondieu → cname.vercel-dns.com`).
+4. Domaine actif → `labelUrl: "https://maisondieu.softclip.com"` dans `js/data.js` (site principal), puis pousser.
+
+**Tester en local.** Il faut un serveur http (en `file://`, la vidéo ne peut pas passer dans WebGL : écrans en neige). Captures faites avec Edge headless piloté en DevTools Protocol et un serveur PowerShell (HttpListener) ; la 3D y tourne en rendu logiciel, lentement.
+
+**À faire**
+- [ ] Texte Vision et phrase de présentation (`intro`) : trames [TODO] dans `data.js`
+- [ ] Logo 3D / boîte à musique : mis de côté le 2026-12-09 (« trop mal fait »), à reprendre plus tard
+- [ ] og:image 1200×630
+- [ ] Sous-domaine sur Vercel (voir ci-dessus)

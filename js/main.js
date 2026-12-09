@@ -42,6 +42,7 @@
   const NAV = [
     { href: "index.html", key: "home", fb: "Accueil" },
     { href: "artists.html", key: "artists", fb: "Artistes" },
+    { href: D.brand.labelUrl || "maisondieu/index.html", key: "maisondieu", fb: "Label" }, // label Maison Dieu
     { href: "contact.html", key: "contact", fb: "Contact" },
   ];
   const renderChrome = () => {

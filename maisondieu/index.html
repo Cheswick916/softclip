@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <title>Maison Dieu | french independent label</title>
+  <meta name="description" content="Maison Dieu, label indépendant français : Candyboy, Nappau. Un label Softclip Music.">
+  <meta property="og:title" content="Maison Dieu">
+  <meta property="og:description" content="french independent label">
+  <meta property="og:type" content="website">
+  <!-- [TODO] og:image (capture 1200x630) -->
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- three.js (3D), version figée -->
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <link rel="stylesheet" href="css/md.css">
+</head>
+<body>
+  <!-- Scène 3D plein écran (js/scene.js) : mur-mosaïque, salle des écrans, effet VHS -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- Chargement -->
+  <div class="pre" aria-hidden="true">
+    <div class="pre__in">
+      <span class="pre__logo"></span>
+      <p class="pre__label">Loading</p>
+      <div class="pre__bar"><i></i></div>
+      <p class="pre__pct"><span>000</span>%</p>
+    </div>
+  </div>
+
+  <!-- En-tête -->
+  <header class="hd">
+    <a class="hd__name" href="#top" data-go="0"><span class="hd__logo" aria-hidden="true"></span><span data-scr>Maison Dieu</span></a>
+    <div class="hd__right">
+      <a class="hd__talk" data-main="contact.html?type=Label" href="../contact.html?type=Label"><span data-scr>Let's talk</span><i aria-hidden="true"></i></a>
+      <div class="menu">
+        <button class="menu__btn" type="button" aria-expanded="false" aria-controls="menu-panel"><span data-scr>Menu</span><span class="menu__ico" aria-hidden="true"><i></i><i></i><i></i></span></button>
+        <nav class="menu__panel" id="menu-panel" aria-label="Menu"></nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HAUT DE PAGE : nom à gauche, présentation à droite -->
+    <section class="layer hero" aria-label="Maison Dieu">
+      <div class="hero__id">
+        <h1 class="hero__name glow">Maison Dieu</h1>
+        <p class="hero__kick"><span class="js-kicker" data-scr></span><span class="js-year" data-scr></span></p>
+      </div>
+      <p class="hero__intro glow js-intro" data-scr></p>
+      <p class="hero__hint"><span data-scr>Scroll</span><i aria-hidden="true"></i></p>
+    </section>
+
+    <!-- OUR WORK : liste à gauche, écran actif en bas -->
+    <section class="layer work" aria-labelledby="work-title">
+      <nav class="wl" aria-labelledby="work-title">
+        <h2 class="wl__title" id="work-title" data-scr>Our work</h2>
+        <ol class="wl__list" id="worklist"></ol>
+      </nav>
+      <div class="cur">
+        <p class="cur__n" data-scr></p>
+        <button class="cur__open" type="button"><span class="cur__title glow"></span><span class="cur__state" data-scr></span></button>
+      </div>
+      <p class="work__credit js-credit" data-scr></p>
+    </section>
+
+    <!-- FIN -->
+    <section class="layer outro" aria-label="Contact">
+      <p class="outro__k" data-scr>[ end of tape ]</p>
+      <a class="outro__cta glow" data-main="contact.html?type=Label" href="../contact.html?type=Label">Let's talk</a>
+      <p class="outro__by"><span data-scr>a</span> <a data-main="index.html" href="../index.html"><span data-scr>softclip music</span></a> <span data-scr>label ·</span> <a data-main="legal.html" href="../legal.html"><span data-scr>legal</span></a> · © <span class="js-year2"></span></p>
+    </section>
+  </main>
+
+  <!-- La télé : on entre dans l'écran, son contenu défile dedans -->
+  <div class="tv" id="tv" role="dialog" aria-modal="true" aria-labelledby="tv-title" hidden>
+    <button class="tv__back" type="button"><span data-scr>◄ Back</span> <small>[esc]</small></button>
+    <div class="tv__screen">
+      <div class="tv__scroll" tabindex="-1"><div class="tv__content"></div></div>
+      <div class="tv__hud tv__hud--top" aria-hidden="true"><span class="tv__ch" data-scr></span><span class="tv__play" data-scr></span></div>
+      <div class="tv__hud tv__hud--bot" aria-hidden="true"><span class="tv__tc" data-scr>SP 0:00:00</span><span class="tv__bar"><i></i></span></div>
+    </div>
+  </div>
+
+  <!-- Version sans 3D : l'emblème en fond -->
+  <div class="flat" aria-hidden="true"><span class="flat__logo"></span></div>
+
+  <!-- Grain + lignes par-dessus le HTML, et écran qui s'éteint au départ -->
+  <div class="fx" aria-hidden="true"></div>
+  <div class="crt" aria-hidden="true"><i></i></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/emblem.js"></script>
+  <script src="js/md.js"></script>
+  <script src="js/scene.js"></script>
+</body>
+</html>

@@ -23,6 +23,9 @@ window.SOFTCLIP = {
     taglineEN: "Independent 360° music agency & publisher. Full artistic support, from concept to release, promotion, and touring.",
     // Bandeau défilant (fixé en bas de l'écran).
     marquee: ["management", "label", "publishing", "production", "promotion"],
+    // Bouton « Label » du menu : la page du label Maison Dieu (dossier maisondieu/).
+    // Quand le sous-domaine sera branché sur Vercel, mettre "https://maisondieu.softclip.com".
+    labelUrl: "maisondieu/index.html",
   },
 
   contact: {
@@ -97,6 +100,7 @@ window.SOFTCLIP = {
       "nav.label": "Navigation principale",
       "nav.home": "Accueil",
       "nav.artists": "Artistes",
+      "nav.maisondieu": "Label",
       "nav.contact": "Contact",
       "footer.legal": "Mentions légales",
 
@@ -162,6 +166,7 @@ window.SOFTCLIP = {
       "nav.label": "Main navigation",
       "nav.home": "Home",
       "nav.artists": "Artists",
+      "nav.maisondieu": "Label",
       "nav.contact": "Contact",
       "footer.legal": "Legal notice",
 
