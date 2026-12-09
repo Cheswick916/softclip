@@ -133,7 +133,7 @@ Retour client : le message doit partir **du site**, sans ouvrir l'app mail.
 
 ## Label Maison Dieu (refonte du 2026-12-09)
 
-Page du label de Candyboy et Nappau, dans le dossier `maisondieu/`, à servir sur **maisondieu.softclip.com**. Sources : `assets/maison dieu/` (note d'intention PDF ; **`Maison dieu - emblem.svg` = le bon logo**, une ronde de danseurs médiévaux dans un anneau grunge, avec une silhouette à cornes à part). `Maison dieu.svg` (cartes de tarot) n'est plus utilisé : le thème tarot est abandonné.
+Page du label de Candyboy et Nappau, dans le dossier `maisondieu/`, à servir sur **maisondieu.softclipmusic.com**. Sources : `assets/maison dieu/` (note d'intention PDF ; **`Maison dieu - emblem.svg` = le bon logo**, une ronde de danseurs médiévaux dans un anneau grunge, avec une silhouette à cornes à part). `Maison dieu.svg` (cartes de tarot) n'est plus utilisé : le thème tarot est abandonné.
 
 **Le parti pris.** Réplique de l'expérience de fojcikdominik.com, avec notre propre code : écran cathodique, défilement « virtuel », mur-grille en fisheye où le logo apparaît en mosaïque de cases, puis salle blanche avec des écrans CRT, liste « OUR WORK » à gauche, fiche ouverte INFO / ROLE / LINKS avec vignettes.
 
@@ -170,10 +170,10 @@ Le dossier est **autonome**. Les liens vers softclip passent par `data-main` : a
 **Version sans 3D.** Sans WebGL 2, ou si jsDelivr ne répond pas en 15 s : même interface, sur fond d'emblème. `prefers-reduced-motion` coupe les effets.
 
 **Mise en ligne**
-1. Valider en local, puis « pousse » : commit + push sur `main`. Vercel redéploie softclip.com, et la page est en ligne sur `softclip.com/maisondieu/`.
+1. Valider en local, puis « pousse » : commit + push sur `main`. Vercel redéploie softclipmusic.com (si le déploiement n'est pas bloqué, voir plus bas), et la page est en ligne sur `softclipmusic.com/maisondieu/`.
 2. Sous-domaine (compte Vercel d'Antoine) : Add New → Project → **même dépôt** → *Root Directory* `maisondieu`, Framework « Other », sans build.
-3. Dans ce projet → Settings → Domains → `maisondieu.softclip.com`. Créer chez le registrar du domaine l'enregistrement DNS que Vercel affiche (en général `CNAME maisondieu → cname.vercel-dns.com`).
-4. Domaine actif → `labelUrl: "https://maisondieu.softclip.com"` dans `js/data.js` (site principal), puis pousser.
+3. Dans ce projet → Settings → Domains → `maisondieu.softclipmusic.com`. Créer chez le registrar du domaine l'enregistrement DNS que Vercel affiche (en général `CNAME maisondieu → cname.vercel-dns.com`).
+4. Domaine actif → `labelUrl: "https://maisondieu.softclipmusic.com"` dans `js/data.js` (site principal), puis pousser.
 
 **Tester en local.** Il faut un serveur http (en `file://`, la vidéo ne peut pas passer dans WebGL : écrans en neige). Captures faites avec Edge headless piloté en DevTools Protocol et un serveur PowerShell (HttpListener) ; la 3D y tourne en rendu logiciel, lentement.
 

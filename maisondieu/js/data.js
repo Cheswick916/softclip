@@ -30,7 +30,7 @@ window.MAISONDIEU = {
 
   /* ------------------------------------------------------------------------
      CATÉGORIES (« OUR WORK »), dans l'ordre des écrans
-     - id     : identifiant (lien direct : maisondieu.softclip.com/#artists)
+     - id     : identifiant (lien direct : maisondieu.softclipmusic.com/#artists)
      - title  : nom affiché sur l'écran et dans la liste
      - screen : ce que montre l'écran : "video" (le clip), "emblem" (le logo),
                 ou "static" (neige)
