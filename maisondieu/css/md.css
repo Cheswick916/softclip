@@ -72,6 +72,14 @@ html:not(.is-loading) .pre { opacity: 0; pointer-events: none; }
   color: var(--ink);
   transition: color .6s ease;
 }
+/* Le logo qui voyage du centre vers l'en-tête (placé par md.js) */
+.mark { position: fixed; left: 0; top: 0; z-index: 19; pointer-events: none; transform-origin: 0 0; color: var(--ink); will-change: transform; }
+.mark svg { width: 100%; height: auto; filter: drop-shadow(0 0 12px rgba(255, 255, 255, .35)); animation: flick 3.2s steps(1) infinite; }
+html.is-loading .mark { visibility: hidden; }
+html:not(.is-loading) .mark { animation: markIn .9s steps(1) both; }
+@keyframes markIn { 0% { opacity: 0; } 20% { opacity: .7; } 32% { opacity: .1; } 55% { opacity: 1; } 68% { opacity: .35; } 80%, 100% { opacity: 1; } }
+.no-gl[data-zone="hero"] .flat__logo { opacity: 0; }
+
 .hd__name { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 14px; }
 .hd__logo { width: 34px; }
 .hd__right { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 34px); }

@@ -46,7 +46,38 @@
   /* ---------- Emblème (SVG) dans l'en-tête, le chargement, le fond sans 3D ---------- */
   const [bx, by, bw, bh] = EM.box;
   const emblemSVG = `<svg viewBox="${bx} ${by} ${bw} ${bh}" aria-hidden="true">${EM.paths.map((d) => `<path d="${d}"/>`).join("")}</svg>`;
-  $$(".hd__logo, .pre__logo, .flat__logo").forEach((el) => { el.innerHTML = emblemSVG; });
+  $$(".hd__logo, .pre__logo, .flat__logo, .mark").forEach((el) => { el.innerHTML = emblemSVG; });
+
+  /* ---------- Le logo qui voyage ----------
+     En arrivant, l'emblème est grand, au centre. En défilant vers le mur
+     (p de 0 à ~0.75), il rétrécit et glisse jusqu'au petit logo de
+     l'en-tête, qui prend le relais une fois arrivé. Taille de départ fixe en
+     px et réduction par transform : le SVG reste net. */
+  const mark = $(".mark"), hdLogo = $(".hd__logo"), hdName = $(".hd__name [data-scr]");
+  let mk = null, markDone = null;
+  const measureMark = () => {
+    const vw = innerWidth, vh = innerHeight, mob = vw <= 760;
+    const w = Math.min(mob ? vw * 0.58 : vw * 0.26, (mob ? vh * 0.26 : vh * 0.38) * (bw / bh));
+    const h = (w * bh) / bw;
+    const r = hdLogo.getBoundingClientRect();
+    mk = { w, x0: vw / 2 - w / 2, y0: (mob ? vh * 0.22 : vh * 0.46) - h / 2, x1: r.left, y1: r.top, s1: r.width / w };
+    mark.style.width = `${w}px`;
+  };
+  const placeMark = (p) => {
+    if (!mk || !mk.s1) measureMark();
+    const t = reduced ? (p > 0.35 ? 1 : 0) : smooth(0.03, 0.75, p), e = t;
+    const x = mk.x0 + (mk.x1 - mk.x0) * e, y = mk.y0 + (mk.y1 - mk.y0) * e, s = 1 + (mk.s1 - 1) * e;
+    mark.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${s.toFixed(4)})`;
+    const done = t >= 0.999;
+    if (done !== markDone) {
+      mark.style.visibility = done ? "hidden" : "";
+      hdLogo.style.visibility = done ? "" : "hidden";
+      if (done && markDone === false) scramble(hdName, { duration: 500 });
+      markDone = done;
+    }
+  };
+  addEventListener("resize", () => { mk = null; });
+  document.fonts && document.fonts.ready.then(() => { mk = null; });
 
   /* ==========================================================================
      TEXTES QUI SE BROUILLENT
@@ -364,6 +395,7 @@
     state.glitch = Math.max(0, state.glitch - dt * 1.6);
 
     const p = state.p;
+    placeMark(p);
     hero.style.opacity = 1 - smooth(1.08, 1.32, p);
     hint.style.opacity = 1 - smooth(0.05, 0.3, p);
     work.style.opacity = smooth(1.55, 1.95, p) * (1 - smooth(MAX - 0.6, MAX - 0.25, p));
