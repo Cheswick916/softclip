@@ -169,16 +169,20 @@ Le dossier est **autonome**. Les liens vers softclip passent par `data-main` : a
 
 **Version sans 3D.** Sans WebGL 2, ou si jsDelivr ne répond pas en 15 s : même interface, sur fond d'emblème. `prefers-reduced-motion` coupe les effets.
 
-**Mise en ligne**
-1. Valider en local, puis « pousse » : commit + push sur `main`. Vercel redéploie softclipmusic.com (si le déploiement n'est pas bloqué, voir plus bas), et la page est en ligne sur `softclipmusic.com/maisondieu/`.
-2. Sous-domaine (compte Vercel d'Antoine) : Add New → Project → **même dépôt** → *Root Directory* `maisondieu`, Framework « Other », sans build.
-3. Dans ce projet → Settings → Domains → `maisondieu.softclipmusic.com`. Créer chez le registrar du domaine l'enregistrement DNS que Vercel affiche (en général `CNAME maisondieu → cname.vercel-dns.com`).
-4. Domaine actif → `labelUrl: "https://maisondieu.softclipmusic.com"` dans `js/data.js` (site principal), puis pousser.
+**Mise en ligne (depuis le 2026-12-09)**
+Le dépôt GitHub et le Vercel sont à Antoine, en plan Hobby, et on reste ainsi. Le plan Hobby ne déploie que les commits dont l'auteur est le propriétaire de l'équipe. Un commit d'un collaborateur (ex. Suprkco) arrive en « Deployment was blocked » et le site ne bouge pas. Donc :
+1. **On ne pousse plus sur `main`.** On travaille sur la branche `dev`, on pousse, puis pull request `dev` → `main` (`gh pr create --base main --head dev`).
+2. **Antoine fusionne** avec « Merge pull request » : le commit de fusion est à son nom, Vercel déploie softclipmusic.com. Dans GitHub → Settings → General → Pull Requests, seules les « merge commits » sont autorisées (« squash » et « rebase » gardent l'auteur d'origine et seraient bloqués).
+3. Si un déploiement est quand même bloqué : Antoine → Vercel → Deployments → Redeploy.
+4. Vérifier : `gh api repos/Cheswick916/softclip/commits/<sha>/status` et la page en ligne.
 
-**Déploiement bloqué.** Le projet Vercel est dans l'équipe d'Antoine (softclip-music). Un commit dont l'auteur GitHub n'est pas membre de l'équipe (ex. Suprkco) arrive en « Deployment was blocked » et le site ne bouge pas. Solutions :
-- durable : ajouter l'auteur à l'équipe Vercel (Settings → Members ; plan Pro, siège payant) ;
-- au cas par cas : Antoine ouvre le déploiement bloqué dans Vercel → Deployments et l'autorise / le relance (Redeploy sur le dernier commit de `main`).
-Vérifier l'état d'un commit : `gh api repos/Cheswick916/softclip/commits/<sha>/status`.
+Écarté : passer en Pro (pas pour l'instant) ; GitHub Actions + CLI Vercel (bloqué aussi d'après la communauté Vercel, et réécrire l'auteur des commits contourne la règle de Vercel).
+
+**Sous-domaine maisondieu.softclipmusic.com** (Antoine)
+1. Vercel : Add New → Project → **même dépôt** → *Root Directory* `maisondieu`, Framework « Other », sans build.
+2. Dans ce projet → Settings → Domains → `maisondieu.softclipmusic.com`.
+3. OVH → zone DNS de softclipmusic.com → entrée CNAME, sous-domaine `maisondieu`, cible = la valeur exacte affichée par Vercel. Ne pas toucher aux autres entrées.
+4. Domaine actif → `labelUrl: "https://maisondieu.softclipmusic.com"` dans `js/data.js` (site principal), dans une PR.
 
 **Tester en local.** Il faut un serveur http (en `file://`, la vidéo ne peut pas passer dans WebGL : écrans en neige). Captures faites avec Edge headless piloté en DevTools Protocol et un serveur PowerShell (HttpListener) ; la 3D y tourne en rendu logiciel, lentement.
 
