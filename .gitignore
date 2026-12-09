@@ -6,3 +6,7 @@ Thumbs.db
 
 # Sources Photoshop trop lourdes pour Git (gardées en local)
 *.psd
+
+# Fichiers de travail gardés en local, hors du dépôt public
+assets/
+CONTEXT.md
