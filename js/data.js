@@ -25,7 +25,7 @@ window.SOFTCLIP = {
     marquee: ["management", "label", "publishing", "production", "promotion"],
     // Bouton « Label » du menu : la page du label Maison Dieu (dossier maisondieu/).
     // Quand le sous-domaine sera branché sur Vercel, mettre "https://maisondieu.softclipmusic.com".
-    labelUrl: "maisondieu/",
+    labelUrl: "/maisondieu/",
   },
 
   contact: {
@@ -55,11 +55,11 @@ window.SOFTCLIP = {
      - links   : liens plateformes (soundcloud, spotify, instagram, etc.)
      ------------------------------------------------------------------------ */
   artists: [
-    { id: "SC-001", name: "Nappau", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: "img/nappau.png",
+    { id: "SC-001", name: "Nappau", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: "/img/artists/nappau.jpg",
       bio: "Originaire de Marseille et membre fondateur du collectif 24R, Nappau s'est fait remarquer avec son premier projet « Voix Cassette France », symbole de l'avant-garde de la nouvelle vague du rap français. Avec le 24R, il annonce « Vive La Commune » pour le 24 décembre et s'est récemment associé au beatmaker Cheswick, avec qui il prépare un EP commun.",
       bioEN: "Originally from Marseille and a founding member of the 24R collective, Nappau made his mark with his debut project \"Voix Cassette France\", a symbol of the avant-garde spirit of the new wave of French rap. With 24R, he is announcing \"Vive La Commune\" for December 24 and has recently teamed up with beatmaker Cheswick, with whom he is preparing a joint EP.",
       links: { soundcloud: "https://soundcloud.com/nappau", instagram: "https://www.instagram.com/nappau24/" } },
-    { id: "SC-002", name: "Candyboy", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: "img/candyboy.png",
+    { id: "SC-002", name: "Candyboy", role: "Management / Label / Publishing / Booking", scene: "rap", cta: "inquiry", city: "Marseille", image: "/img/artists/candyboy.jpg",
       bio: "Originaire de Marseille et membre fondateur du collectif 24R, Candyboy s'est illustré sur le projet « Voix Cassette France ». Il est également annoncé sur « Vive La Commune » et prépare, pour 2027, un EP en collaboration avec le beatmaker Cheswick.",
       bioEN: "Originally from Marseille and a founding member of the 24R collective, Candyboy stood out on \"Voix Cassette France\". He is also announced on \"Vive La Commune\" and is preparing an EP in collaboration with beatmaker Cheswick, due in 2027.",
       links: { soundcloud: "https://soundcloud.com/user-951846866", instagram: "https://www.instagram.com/candyboy24r/" } },
@@ -67,7 +67,7 @@ window.SOFTCLIP = {
       bio: "[TODO] Nom et bio à venir.",
       bioEN: "[TODO] Name and bio coming soon.",
       links: {} },
-    { id: "SC-004", name: "JACQUES20TRA", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: "img/IMG_0368.jpg",
+    { id: "SC-004", name: "JACQUES20TRA", role: "Management / Label / Publishing / Booking", scene: "beatmaker", cta: "inquiry", city: "Paris", image: "/img/artists/jacques20tra.jpg",
       bio: "Après plusieurs années à produire et à se produire sur la scène électronique, JACQUES20TRA applique ce qu'il a appris sur l'espace et la dynamique des morceaux à un travail fondé sur le digging et le sampling. Il alterne entre boom-bap et drumless, en gardant la boucle au cœur de ses productions.",
       bioEN: "After several years of producing and performing on the electronic scene, JACQUES20TRA applies what he has learned about the space and dynamics of tracks to work built on digging and sampling. He alternates between boom-bap and drumless, keeping the loop at the heart of his productions.",
       links: {} },
@@ -104,13 +104,19 @@ window.SOFTCLIP = {
       "nav.contact": "Contact",
       "footer.legal": "Mentions légales",
 
-      "title.home": "softclip | Agence 360° : management, label, publishing",
-      "desc.home": "Agence 360° et maison d'édition indépendante. Un accompagnement artistique sur mesure, de la création à la sortie, de la promotion à la scène.",
-      "title.artists": "Artistes | softclip",
-      "desc.artists": "Le roster Softclip Management : rap, beatmaking et électronique.",
-      "title.contact": "Contact | softclip",
-      "desc.contact": "Booking, management, presse : contacter Softclip Management.",
-      "title.legal": "Mentions légales | softclip",
+      // Titres et descriptions des pages (onglet + résultats Google).
+      // ⚠️ Garder les mêmes textes dans les balises <title> / description des fichiers HTML.
+      "title.home": "Softclip Music | Agence 360° : management, label, édition",
+      "desc.home": "Softclip Music, agence 360° et maison d'édition indépendante : management d'artistes, label, publishing, booking et promotion. Rap, beatmaking, électronique.",
+      "title.artists": "Artistes : Nappau, Candyboy, Cheswick, JACQUES20TRA | Softclip",
+      "desc.artists": "Le roster Softclip Music : Nappau et Candyboy (collectif 24R, Marseille), les beatmakers Cheswick et JACQUES20TRA. Management, label, publishing et booking.",
+      "title.contact": "Contact : booking, management, démo | Softclip Music",
+      "desc.contact": "Booking d'artistes, management, label, publishing, presse ou envoi de démo : écrivez à Softclip Music.",
+      "title.legal": "Mentions légales | Softclip Music",
+      "title.404": "Page introuvable | Softclip Music",
+      "404.title": "Page<br>introuvable",
+      "404.text": "Cette page n'existe pas, ou plus.",
+      "404.btn": "Retour à l'accueil →",
 
       "home.switch": "Basculer le logo soft / rough",
       "home.tag.artists": "Artistes",
@@ -170,13 +176,17 @@ window.SOFTCLIP = {
       "nav.contact": "Contact",
       "footer.legal": "Legal notice",
 
-      "title.home": "softclip | 360° agency: management, label, publishing",
-      "desc.home": "Independent 360° music agency & publisher. Full artistic support, from concept to release, promotion, and touring.",
-      "title.artists": "Artists | softclip",
-      "desc.artists": "The Softclip Management roster: rap, beatmaking and electronic.",
-      "title.contact": "Contact | softclip",
-      "desc.contact": "Booking, management, press: contact Softclip Management.",
-      "title.legal": "Legal notice | softclip",
+      "title.home": "Softclip Music | 360° agency: management, label, publishing",
+      "desc.home": "Softclip Music, independent 360° music agency & publisher: artist management, label, publishing, booking and promotion. Rap, beatmaking, electronic.",
+      "title.artists": "Artists: Nappau, Candyboy, Cheswick, JACQUES20TRA | Softclip",
+      "desc.artists": "The Softclip Music roster: Nappau and Candyboy (24R collective, Marseille), beatmakers Cheswick and JACQUES20TRA. Management, label, publishing and booking.",
+      "title.contact": "Contact: booking, management, demo | Softclip Music",
+      "desc.contact": "Artist booking, management, label, publishing, press or demo submission: write to Softclip Music.",
+      "title.legal": "Legal notice | Softclip Music",
+      "title.404": "Page not found | Softclip Music",
+      "404.title": "Page<br>not found",
+      "404.text": "This page doesn't exist, or no longer does.",
+      "404.btn": "Back to home →",
 
       "home.switch": "Switch the logo soft / rough",
       "home.tag.artists": "Artists",

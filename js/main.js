@@ -14,10 +14,17 @@
 
   /* ---------- LANGUE (FR / EN) ----------
      Au premier passage : la langue du navigateur décide (français → FR,
-     sinon EN). Le choix fait avec le bouton FR / EN est ensuite mémorisé. */
+     sinon EN). Le choix fait avec le bouton FR / EN est ensuite mémorisé.
+     Lien direct possible avec ?lang=en ou ?lang=fr.
+     Les robots (Google, Bing, réseaux sociaux…) restent en FR, la langue du
+     HTML : sinon Google, qui navigue en anglais, indexerait la version EN. */
   const UI = D.ui || {};
   const LANG_KEY = "softclip-lang";
+  const BOT = /bot|crawl|spider|slurp|facebookexternalhit|embedly|quora link|whatsapp|telegram|discord|lighthouse|chrome-lighthouse|headlesschrome/i;
   const detectLang = () => {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "fr" || q === "en") return q;
+    if (BOT.test(navigator.userAgent)) return "fr";
     try { const s = localStorage.getItem(LANG_KEY); if (s === "fr" || s === "en") return s; } catch (e) {}
     const first = (navigator.languages && navigator.languages[0]) || navigator.language || "fr";
     return /^fr/i.test(first) ? "fr" : "en";
@@ -40,10 +47,10 @@
 
   /* ---------- NAV + FOOTER (source unique pour toutes les pages) ---------- */
   const NAV = [
-    { href: "./", key: "home", fb: "Accueil" },
-    { href: "artists", key: "artists", fb: "Artistes" },
-    { href: D.brand.labelUrl || "maisondieu/", key: "maisondieu", fb: "Label" }, // label Maison Dieu
-    { href: "contact", key: "contact", fb: "Contact" },
+    { href: "/", key: "home", fb: "Accueil" },
+    { href: "/artists", key: "artists", fb: "Artistes" },
+    { href: D.brand.labelUrl || "/maisondieu/", key: "maisondieu", fb: "Label" }, // label Maison Dieu
+    { href: "/contact", key: "contact", fb: "Contact" },
   ];
   const renderChrome = () => {
     const nav = $("#nav");
@@ -56,12 +63,12 @@
     if (footer) {
       footer.className = "footer grain";
       footer.innerHTML = `
-      <img class="footer__logo" src="img/logo-rough-white.svg" alt="${esc(D.brand.name)}" width="1200" height="297" loading="lazy">
+      <img class="footer__logo" src="/img/logo-rough-white.svg" alt="${esc(D.brand.name)}" width="1200" height="297" loading="lazy">
       <div class="footer__row mono">
         <span>© ${new Date().getFullYear()} ${esc(D.brand.fullName)}</span>
         <div class="footer__links">
           ${D.contact.socials.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("")}
-          <a href="legal">${esc(t("footer.legal", "Mentions légales"))}</a>
+          <a href="/legal">${esc(t("footer.legal", "Mentions légales"))}</a>
         </div>
       </div>`;
     }
@@ -209,8 +216,8 @@
         //  - sinon → bouton « Booker / Book », formulaire avec le message de booking pré-rempli
         const isInquiry = a.cta === "inquiry";
         const ctaHref = isInquiry
-          ? "contact?type=Booking"
-          : `contact?type=Booking&artist=${encodeURIComponent(a.name)}`;
+          ? "/contact?type=Booking"
+          : `/contact?type=Booking&artist=${encodeURIComponent(a.name)}`;
         const ctaLabel = isInquiry ? t("artist.inquiry", "Inquiry") : t("artist.book", "Booker");
         const open = openSet.has(String(i));
         return `
@@ -324,6 +331,35 @@
         btn.innerHTML = tt("form.send") || btnLabel;
       }
     });
+  }
+
+  /* ---------- RÉFÉRENCEMENT : fiche des artistes pour Google ----------
+     Données structurées (schema.org, JSON-LD) construites depuis data.js :
+     ajouter un artiste dans data.js suffit, rien à toucher ici. */
+  if (page === "artists") {
+    const SITE = `https://${D.brand.domain}`;
+    const abs = (u) => (/^https?:/.test(u) ? u : SITE + (u.startsWith("/") ? "" : "/") + u);
+    const ld = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `Artistes ${D.brand.fullName}`,
+      url: `${SITE}/artists`,
+      itemListElement: D.artists.map((a, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: Object.assign(
+          { "@type": "MusicGroup", name: a.name, genre: a.scene === "rap" ? "Rap" : a.scene === "beatmaker" ? "Hip-hop" : "Electronic", url: `${SITE}/artists` },
+          /\[TODO\]/.test(a.bio || "") ? {} : { description: a.bio },
+          a.image ? { image: abs(a.image) } : {},
+          a.city ? { foundingLocation: { "@type": "Place", name: a.city } } : {},
+          Object.keys(a.links || {}).length ? { sameAs: Object.values(a.links) } : {},
+        ),
+      })),
+    };
+    const s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.textContent = JSON.stringify(ld);
+    document.head.appendChild(s);
   }
 
   /* ---------- LANGUE : application initiale + changement au clic ---------- */

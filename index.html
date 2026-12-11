@@ -4,13 +4,59 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e0e0e">
-  <title>softclip | Agence 360° : management, label, publishing</title>
-  <meta name="description" content="Agence 360° et maison d'édition indépendante. Un accompagnement artistique sur mesure, de la création à la sortie, de la promotion à la scène.">
-  <meta property="og:title" content="softclip">
-  <meta property="og:description" content="Agence 360° : management, label, publishing.">
+  <title>Softclip Music | Agence 360° : management, label, édition</title>
+  <meta name="description" content="Softclip Music, agence 360° et maison d'édition indépendante : management d'artistes, label, publishing, booking et promotion. Rap, beatmaking, électronique.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://softclipmusic.com/">
+  <!-- Partage (Facebook, Instagram, WhatsApp, LinkedIn, X…) -->
+  <meta property="og:site_name" content="Softclip Music">
   <meta property="og:type" content="website">
-  <!-- [TODO] og:image (capture 1200x630) + favicon -->
-  <link rel="icon" href="img/logo-soft.svg" type="image/svg+xml">
+  <meta property="og:url" content="https://softclipmusic.com/">
+  <meta property="og:title" content="Softclip Music | Agence 360° : management, label, édition">
+  <meta property="og:description" content="Agence 360° et maison d'édition indépendante : management d'artistes, label, publishing, booking et promotion.">
+  <meta property="og:image" content="https://softclipmusic.com/img/og/softclip.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="softclip : management, label, publishing">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Icônes (onglet, écran d'accueil du téléphone) -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <!-- Fiche de l'entreprise pour Google (schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://softclipmusic.com/#org",
+        "name": "Softclip Music",
+        "alternateName": "softclip",
+        "url": "https://softclipmusic.com/",
+        "logo": "https://softclipmusic.com/img/icons/icon-512.png",
+        "image": "https://softclipmusic.com/img/og/softclip.jpg",
+        "description": "Agence 360° et maison d'édition indépendante : management d'artistes, label, publishing, booking et promotion.",
+        "email": "antoine@softclipmusic.com",
+        "address": { "@type": "PostalAddress", "streetAddress": "67 Avenue du Maréchal de Lattre de Tassigny", "postalCode": "91600", "addressLocality": "Savigny-sur-Orge", "addressCountry": "FR" },
+        "knowsAbout": ["Management d'artistes", "Label indépendant", "Édition musicale", "Booking", "Promotion musicale", "Rap", "Beatmaking"],
+        "subOrganization": { "@id": "https://softclipmusic.com/maisondieu/#label" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://softclipmusic.com/#website",
+        "url": "https://softclipmusic.com/",
+        "name": "Softclip Music",
+        "alternateName": "softclip",
+        "inLanguage": "fr-FR",
+        "publisher": { "@id": "https://softclipmusic.com/#org" }
+      }
+    ]
+  }
+  </script>
   <link rel="preload" as="image" href="img/objects/cassette.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +65,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="home">
-  <nav id="nav"></nav>
+  <nav id="nav" class="nav" aria-label="Navigation principale"><a href="/" aria-current="page">Accueil</a><a href="/artists">Artistes</a><a href="/maisondieu/">Label</a><a href="/contact">Contact</a></nav>
 
   <main>
     <!-- ================= HERO =================
@@ -33,7 +79,7 @@
 
       <div class="hero__center">
         <h1 class="hero__logo">
-          <span class="sr-only">softclip</span>
+          <span class="sr-only">Softclip Music : agence 360°, management, label, publishing</span>
           <img class="is-soft" src="img/logo-soft-white.svg" alt="" width="1053" height="259">
           <img class="is-rough" src="img/logo-rough-white.svg" alt="" width="1200" height="297" loading="lazy">
         </h1>

@@ -1,0 +1,6 @@
+# softclipmusic.com : tout est ouvert aux moteurs de recherche, sauf l'API du formulaire.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://softclipmusic.com/sitemap.xml
