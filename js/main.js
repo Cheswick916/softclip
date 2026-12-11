@@ -40,10 +40,10 @@
 
   /* ---------- NAV + FOOTER (source unique pour toutes les pages) ---------- */
   const NAV = [
-    { href: "index.html", key: "home", fb: "Accueil" },
-    { href: "artists.html", key: "artists", fb: "Artistes" },
-    { href: D.brand.labelUrl || "maisondieu/index.html", key: "maisondieu", fb: "Label" }, // label Maison Dieu
-    { href: "contact.html", key: "contact", fb: "Contact" },
+    { href: "./", key: "home", fb: "Accueil" },
+    { href: "artists", key: "artists", fb: "Artistes" },
+    { href: D.brand.labelUrl || "maisondieu/", key: "maisondieu", fb: "Label" }, // label Maison Dieu
+    { href: "contact", key: "contact", fb: "Contact" },
   ];
   const renderChrome = () => {
     const nav = $("#nav");
@@ -61,7 +61,7 @@
         <span>© ${new Date().getFullYear()} ${esc(D.brand.fullName)}</span>
         <div class="footer__links">
           ${D.contact.socials.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("")}
-          <a href="legal.html">${esc(t("footer.legal", "Mentions légales"))}</a>
+          <a href="legal">${esc(t("footer.legal", "Mentions légales"))}</a>
         </div>
       </div>`;
     }
@@ -209,8 +209,8 @@
         //  - sinon → bouton « Booker / Book », formulaire avec le message de booking pré-rempli
         const isInquiry = a.cta === "inquiry";
         const ctaHref = isInquiry
-          ? "contact.html?type=Booking"
-          : `contact.html?type=Booking&artist=${encodeURIComponent(a.name)}`;
+          ? "contact?type=Booking"
+          : `contact?type=Booking&artist=${encodeURIComponent(a.name)}`;
         const ctaLabel = isInquiry ? t("artist.inquiry", "Inquiry") : t("artist.book", "Booker");
         const open = openSet.has(String(i));
         return `
@@ -285,7 +285,7 @@
     };
 
     // Envoi depuis le site : POST /api/contact (fonction Vercel → Resend).
-    // Ajoutés ici pour les 2 formulaires (accueil + contact.html) :
+    // Ajoutés ici pour les 2 formulaires (accueil + contact) :
     //  - un pot de miel anti-spam (champ invisible, ignoré par les humains)
     //  - une zone de statut lue par les lecteurs d'écran
     form.insertAdjacentHTML("beforeend",

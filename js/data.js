@@ -25,7 +25,7 @@ window.SOFTCLIP = {
     marquee: ["management", "label", "publishing", "production", "promotion"],
     // Bouton « Label » du menu : la page du label Maison Dieu (dossier maisondieu/).
     // Quand le sous-domaine sera branché sur Vercel, mettre "https://maisondieu.softclipmusic.com".
-    labelUrl: "maisondieu/index.html",
+    labelUrl: "maisondieu/",
   },
 
   contact: {

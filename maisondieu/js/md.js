@@ -208,10 +208,10 @@
   const menu = $(".menu"), btn = $(".menu__btn"), panel = $(".menu__panel");
   panel.innerHTML = `<ol>${D.menu.map((id, k) => {
     const c = cats.find((x) => x.id === id);
-    const href = c ? `#${c.id}` : mainUrl("contact.html?type=Label");
+    const href = c ? `#${c.id}` : mainUrl("contact?type=Label");
     return `<li style="--k:${k}"><a href="${esc(href)}"${c ? ` data-cat="${cats.indexOf(c)}"` : ""}><span>[${pad(k + 1)}]</span><b data-scr>${esc(c ? c.title : "Contact")}</b></a></li>`;
   }).join("")}</ol>
-  <a class="menu__back" href="${esc(mainUrl("index.html"))}" style="--k:${D.menu.length}" data-scr>← softclipmusic.com</a>`;
+  <a class="menu__back" href="${esc(mainUrl(""))}" style="--k:${D.menu.length}" data-scr>← softclipmusic.com</a>`;
   const setMenu = (open) => {
     btn.setAttribute("aria-expanded", open);
     menu.classList.toggle("is-open", open);

@@ -2,6 +2,9 @@
 <html lang="en" class="is-loading">
 <head>
   <meta charset="utf-8">
+  <!-- Adresse propre : softclipmusic.com/maisondieu → /maisondieu/ (sinon les
+       chemins relatifs css/ js/ img/ partiraient depuis la racine du site) -->
+  <script>if (/\/maisondieu$/.test(location.pathname)) history.replaceState(null, "", location.pathname + "/" + location.search + location.hash);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050505">
   <title>Maison Dieu | label</title>
@@ -45,7 +48,7 @@
   <header class="hd">
     <a class="hd__name" href="#top" data-go="0"><span class="hd__logo" aria-hidden="true"></span><span data-scr>Maison Dieu</span></a>
     <div class="hd__right">
-      <a class="hd__talk" data-main="contact.html?type=Label" href="../contact.html?type=Label"><span data-scr>Contact 4 inquiry</span><i aria-hidden="true"></i></a>
+      <a class="hd__talk" data-main="contact?type=Label" href="../contact?type=Label"><span data-scr>Contact 4 inquiry</span><i aria-hidden="true"></i></a>
       <div class="menu">
         <button class="menu__btn" type="button" aria-expanded="false" aria-controls="menu-panel"><span data-scr>Menu</span><span class="menu__ico" aria-hidden="true"><i></i><i></i><i></i></span></button>
         <nav class="menu__panel" id="menu-panel" aria-label="Menu"></nav>
@@ -80,8 +83,8 @@
     <!-- FIN -->
     <section class="layer outro" aria-label="Contact">
       <p class="outro__k" data-scr>[ end of tape ]</p>
-      <a class="outro__cta glow" data-main="contact.html?type=Label" href="../contact.html?type=Label">Contact 4 inquiry</a>
-      <p class="outro__by"><span data-scr>a</span> <a data-main="index.html" href="../index.html"><span data-scr>softclip music</span></a> <span data-scr>label ·</span> <a data-main="legal.html" href="../legal.html"><span data-scr>legal</span></a> · © <span class="js-year2"></span></p>
+      <a class="outro__cta glow" data-main="contact?type=Label" href="../contact?type=Label">Contact 4 inquiry</a>
+      <p class="outro__by"><span data-scr>a</span> <a data-main="" href="../"><span data-scr>softclip music</span></a> <span data-scr>label ·</span> <a data-main="legal" href="../legal"><span data-scr>legal</span></a> · © <span class="js-year2"></span></p>
     </section>
   </main>
 
